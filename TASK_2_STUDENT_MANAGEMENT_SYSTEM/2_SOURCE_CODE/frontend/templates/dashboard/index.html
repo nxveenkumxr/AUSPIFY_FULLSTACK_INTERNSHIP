@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Admin Dashboard{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'student_create' %}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-lg me-1"></i> Add Student
+  </a>
+{% endblock %}
+
+{% block content %}
+  <!-- KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div>
+          <div class="text-muted small fw-medium">Total Students</div>
+          <div class="stat-value mt-1">{{ total_students }}</div>
+        </div>
+        <span class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></span>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div>
+          <div class="text-muted small fw-medium">Departments</div>
+          <div class="stat-value mt-1">{{ total_departments }}</div>
+        </div>
+        <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-building-fill"></i></span>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div>
+          <div class="text-muted small fw-medium">Attendance Logs</div>
+          <div class="stat-value mt-1">{{ total_attendance }}</div>
+        </div>
+        <span class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-calendar-check-fill"></i></span>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div>
+          <div class="text-muted small fw-medium">Academic Records</div>
+          <div class="stat-value mt-1">{{ total_academic_records }}</div>
+        </div>
+        <span class="stat-icon bg-info-subtle text-info"><i class="bi bi-journal-bookmark-fill"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breakdown Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="card-clean p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0">Department-wise Students</h2>
+          <a href="{% url 'department_list' %}" class="small text-decoration-none">Manage</a>
+        </div>
+        {% if department_counts %}
+          <div class="vstack gap-3">
+            {% for dept in department_counts %}
+              <div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-medium">{{ dept.name }} <span class="text-muted">({{ dept.code }})</span></span>
+                  <span class="fw-semibold">{{ dept.student_count }} <span class="text-muted">({{ dept.percentage }}%)</span></span>
+                </div>
+                <div class="progress progress-thin">
+                  <div class="progress-bar bg-primary" style="width: {{ dept.percentage }}%"></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small mb-0">No departments created yet. <a href="{% url 'department_list' %}">Add a department</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card-clean p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0">Year-wise Students</h2>
+          <a href="{% url 'student_list' %}" class="small text-decoration-none">View all</a>
+        </div>
+        <div class="vstack gap-3">
+          {% for item in year_counts %}
+            <div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="fw-medium">{{ item.label }}</span>
+                <span class="fw-semibold">{{ item.count }} <span class="text-muted">({{ item.percentage }}%)</span></span>
+              </div>
+              <div class="progress progress-thin">
+                <div class="progress-bar bg-success" style="width: {{ item.percentage }}%"></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Registrations -->
+  <div class="card-clean">
+    <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+      <h2 class="h6 fw-bold mb-0">Recent Student Registrations</h2>
+      <a href="{% url 'student_list' %}" class="btn btn-sm btn-outline-primary">View All Students</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-clean mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Student</th>
+            <th>Student ID</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Admission Date</th>
+            <th class="text-end pe-4">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in recent_students %}
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center gap-2">
+                  {% if student.profile_image %}
+                    <img src="{{ student.profile_image.url }}" alt="{{ student.full_name }}" class="avatar-circle">
+                  {% else %}
+                    <span class="avatar-circle">{{ student.initials }}</span>
+                  {% endif %}
+                  <div>
+                    <div class="fw-semibold">{{ student.full_name }}</div>
+                    <div class="small text-muted">{{ student.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge bg-light text-dark border">{{ student.student_id }}</span></td>
+              <td>{{ student.department.code }}</td>
+              <td>{{ student.get_year_of_study_display }}</td>
+              <td>{{ student.admission_date|date:"M d, Y" }}</td>
+              <td class="text-end pe-4">
+                <a href="{% url 'student_detail' student.pk %}" class="btn btn-sm btn-light">View Profile</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">
+                No students registered yet. <a href="{% url 'student_create' %}">Add your first student</a>.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

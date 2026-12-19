@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'transaction_list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+{% endblock %}
+
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 680px;">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Transaction Type *</label>
+          {{ form.transaction_type }}
+          {% for e in form.transaction_type.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Amount (₹) *</label>
+          {{ form.amount }}
+          {% for e in form.amount.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Category *</label>
+          {{ form.category }}
+          {% for e in form.category.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Payment Method *</label>
+          {{ form.payment_method }}
+          {% for e in form.payment_method.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Date *</label>
+          {{ form.transaction_date }}
+          {% for e in form.transaction_date.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-medium">Description *</label>
+          {{ form.description }}
+          {% for e in form.description.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success px-4"><i class="bi bi-check-lg me-1"></i>{{ submit_label }}</button>
+        <a href="{% url 'transaction_list' %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+  <script id="categoriesJsonData" type="application/json">{{ categories_json|safe }}</script>
+{% endblock %}

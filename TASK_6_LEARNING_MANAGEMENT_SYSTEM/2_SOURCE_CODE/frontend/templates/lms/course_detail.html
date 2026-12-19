@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <div class="d-flex gap-2 mb-2"><span class="badge bg-info-subtle text-info-emphasis">{{ course.category }}</span><span class="badge bg-light text-dark border">{{ course.level }}</span><span class="badge bg-light text-dark border">{{ course.duration }}</span></div>
+        <h1 class="h3 fw-bold mb-1">{{ course.title }}</h1>
+        <p class="text-muted mb-2">Instructor: <strong>{{ course.instructor.get_full_name|default:course.instructor.username }}</strong></p>
+        <p class="mb-0">{{ course.description }}</p>
+      </div>
+      <div class="text-end">
+        {% if enrollment %}
+          <span class="badge bg-success fs-6 mb-2 d-inline-block"><i class="bi bi-check-circle me-1"></i>Enrolled</span>
+          <div class="small text-muted mb-1">Progress: <strong>{{ enrollment.progress_percentage }}%</strong></div>
+          <div class="progress" style="width: 180px; height: 8px;"><div class="progress-bar bg-success" style="width: {{ enrollment.progress_percentage }}%"></div></div>
+        {% elif user.is_authenticated and user_role == "student" %}
+          <form method="post" action="{% url 'enroll_course' course.pk %}">{% csrf_token %}<button class="btn btn-lms btn-lg px-4">Enroll Now</button></form>
+        {% elif not user.is_authenticated %}
+          <a href="{% url 'login' %}?next={% url 'course_detail' course.pk %}" class="btn btn-lms px-4">Login to Enroll</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-clean p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Course Lessons</h2>
+        {% for lesson in lessons %}
+          <div class="border rounded-3 p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="fw-bold">{{ lesson.order }}. {{ lesson.title }}</div>
+              {% if enrollment %}
+                <form method="post" action="{% url 'toggle_lesson_complete' lesson.pk %}">{% csrf_token %}
+                  <button class="btn btn-sm {% if lesson.pk in completed_ids %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                    {% if lesson.pk in completed_ids %}<i class="bi bi-check-lg"></i> Done{% else %}Mark Done{% endif %}
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+            {% if enrollment or user.is_staff or course.instructor_id == user.id %}
+              <p class="small text-muted mb-2">{{ lesson.content }}</p>
+              {% if lesson.material %}<a href="{% url 'download_material' lesson.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>Download Material</a>{% endif %}
+            {% else %}
+              <div class="small text-muted fst-italic">Enroll in this course to unlock lesson content and materials.</div>
+            {% endif %}
+          </div>
+        {% empty %}<p class="text-muted small mb-0">No lessons added yet.</p>{% endfor %}
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card-clean p-4 mb-4">
+        <h2 class="h5 fw-bold mb-3">Assignments</h2>
+        {% for a in assignments %}
+          <div class="border rounded-3 p-3 mb-2 small">
+            <div class="fw-bold">{{ a.title }}</div>
+            <div class="text-muted mb-2">Due: {{ a.deadline|date:"M d, Y" }} &bull; Max: {{ a.max_marks }} marks</div>
+            {% if enrollment %}
+              {% if a.pk in submitted_map %}
+                <span class="badge bg-success-subtle text-success">Submitted</span>
+              {% endif %}
+              <a href="{% url 'submit_assignment' a.pk %}" class="btn btn-sm btn-outline-primary ms-1">Open / Submit</a>
+            {% endif %}
+          </div>
+        {% empty %}<p class="text-muted small mb-0">No assignments yet.</p>{% endfor %}
+      </div>
+
+      <div class="card-clean p-4">
+        <h2 class="h5 fw-bold mb-3">Quizzes</h2>
+        {% for q in quizzes %}
+          <div class="border rounded-3 p-3 mb-2 small d-flex justify-content-between align-items-center">
+            <div><div class="fw-bold">{{ q.title }}</div><div class="text-muted">{{ q.q_count }} questions</div></div>
+            {% if enrollment %}<a href="{% url 'take_quiz' q.pk %}" class="btn btn-sm btn-lms">Take Quiz</a>{% endif %}
+          </div>
+        {% empty %}<p class="text-muted small mb-0">No quizzes yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

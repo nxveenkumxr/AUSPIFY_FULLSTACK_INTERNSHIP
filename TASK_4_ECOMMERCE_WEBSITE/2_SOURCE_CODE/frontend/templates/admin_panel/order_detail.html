@@ -1,0 +1,37 @@
+{% extends "admin_panel/admin_base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block admin_content %}
+  <h1 class="h4 fw-bold mb-3">Order {{ order.order_number }}</h1>
+  <div class="row g-3 mb-3">
+    <div class="col-md-7">
+      <div class="card-clean p-3 small">
+        <h2 class="h6 fw-bold mb-2">Customer & Delivery</h2>
+        <div><strong>{{ order.customer_name }}</strong> ({{ order.customer_email }}, {{ order.customer_phone }})</div>
+        <div class="text-muted mb-2">{{ order.delivery_address }}</div>
+        <div><strong>Payment:</strong> {{ order.payment_method }}</div>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-2">Update Order Status</h2>
+        <form method="post" class="d-flex gap-2">
+          {% csrf_token %}
+          {{ form.status }}
+          <button type="submit" class="btn btn-accent btn-sm">Update</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="card-clean p-3">
+    <h2 class="h6 fw-bold mb-2">Items</h2>
+    <table class="table table-sm mb-2">
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th class="text-end">Line Total</th></tr></thead>
+      <tbody>
+        {% for item in order.items.all %}
+          <tr><td>{{ item.product_name }}</td><td>₹{{ item.unit_price }}</td><td>{{ item.quantity }}</td><td class="text-end">₹{{ item.line_total }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="text-end fw-bold fs-5">Total: ₹{{ order.total_amount|floatformat:2 }}</div>
+  </div>
+{% endblock %}

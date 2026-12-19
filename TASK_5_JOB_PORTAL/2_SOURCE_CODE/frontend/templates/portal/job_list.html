@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Browse Jobs{% endblock %}
+{% block content %}
+  <div class="card-clean p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-3"><label class="form-label small fw-medium mb-1">Keyword / Skills</label><input name="q" value="{{ filters.q }}" class="form-control form-control-sm" placeholder="Django, Python..."></div>
+      <div class="col-md-3"><label class="form-label small fw-medium mb-1">Location</label><input name="location" value="{{ filters.location }}" class="form-control form-control-sm" placeholder="Chennai, Remote..."></div>
+      <div class="col-md-2"><label class="form-label small fw-medium mb-1">Job Type</label>
+        <select name="job_type" class="form-select form-select-sm"><option value="">All</option>{% for v, l in job_types %}<option value="{{ v }}" {% if filters.job_type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+      </div>
+      <div class="col-md-2"><label class="form-label small fw-medium mb-1">Min Salary (₹)</label><input type="number" name="min_salary" value="{{ filters.min_salary }}" class="form-control form-control-sm" placeholder="e.g. 300000"></div>
+      <div class="col-md-2 d-flex gap-1"><button class="btn btn-jp btn-sm flex-grow-1">Search</button><a href="{% url 'job_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a></div>
+    </form>
+  </div>
+  <div class="small text-muted mb-3"><strong>{{ result_count }}</strong> approved jobs found</div>
+  <div class="row g-3">
+    {% for job in page_obj %}
+      <div class="col-12">
+        <div class="card-clean job-card p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+          <div>
+            <div class="d-flex flex-wrap gap-2 mb-1">
+              <span class="badge bg-primary-subtle text-primary">{{ job.job_type }}</span>
+              <span class="badge bg-light text-dark border">{{ job.experience_level }}</span>
+              <span class="small text-muted">Deadline: {{ job.application_deadline|date:"M d, Y" }}</span>
+            </div>
+            <h2 class="h5 fw-bold mb-1"><a href="{% url 'job_detail' job.pk %}" class="text-dark text-decoration-none">{{ job.title }}</a></h2>
+            <div class="small text-muted mb-2">{{ job.company_name }} &bull; <i class="bi bi-geo-alt"></i> {{ job.location }} &bull; <strong class="text-success">{{ job.salary_display }}</strong></div>
+            <div class="d-flex flex-wrap gap-1">{% for s in job.skill_list %}<span class="skill-tag">{{ s }}</span>{% endfor %}</div>
+          </div>
+          <a href="{% url 'job_detail' job.pk %}" class="btn btn-jp text-nowrap">View Details</a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="card-clean p-5 text-center text-muted">No matching jobs found.</div></div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Seeker Dashboard{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1><div class="small text-muted">Welcome, {{ user.first_name|default:user.username }}</div></div>
+    <a href="{% url 'job_list' %}" class="btn btn-jp btn-sm">Browse Jobs</a>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card-clean p-3"><div class="small text-muted">Applied Jobs</div><div class="h3 fw-bold mb-0">{{ total_applied }}</div></div></div>
+    <div class="col-md-4"><div class="card-clean p-3"><div class="small text-muted">Shortlisted / Hired</div><div class="h3 fw-bold text-success mb-0">{{ shortlisted }}</div></div></div>
+    <div class="col-md-4"><div class="card-clean p-3"><div class="small text-muted">Profile Resume</div><div class="fw-semibold mt-1">{% if profile.resume %}<span class="text-success">Uploaded</span>{% else %}<a href="{% url 'seeker_profile' %}">Upload now</a>{% endif %}</div></div></div>
+  </div>
+  <div class="card-clean overflow-hidden">
+    <div class="p-3 border-bottom fw-bold">Recent Applications</div>
+    <table class="table mb-0 small">
+      <thead class="table-light"><tr><th class="ps-3">Job</th><th>Company</th><th>Applied On</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for app in applications %}
+          <tr><td class="ps-3 fw-semibold"><a href="{% url 'job_detail' app.job_id %}">{{ app.job.title }}</a></td><td>{{ app.job.company_name }}</td><td>{{ app.applied_at|date:"M d, Y" }}</td><td><span class="badge bg-primary-subtle text-primary">{{ app.status }}</span></td></tr>
+        {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">No applications yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "admin_panel/admin_base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block admin_content %}
+  <h1 class="h4 fw-bold mb-3">Store Admin Dashboard</h1>
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3"><div class="card-clean p-3"><div class="small text-muted">Revenue</div><div class="h4 fw-bold text-success mb-0">₹{{ total_revenue|floatformat:0 }}</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="card-clean p-3"><div class="small text-muted">Orders</div><div class="h4 fw-bold mb-0">{{ total_orders }}</div><div class="small text-warning">{{ pending_orders }} pending</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="card-clean p-3"><div class="small text-muted">Products</div><div class="h4 fw-bold mb-0">{{ total_products }}</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="card-clean p-3"><div class="small text-muted">Customers</div><div class="h4 fw-bold mb-0">{{ total_customers }}</div></div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-7">
+      <div class="card-clean p-3">
+        <div class="d-flex justify-content-between mb-2"><h2 class="h6 fw-bold mb-0">Recent Orders</h2><a href="{% url 'admin_orders' %}" class="small">View All</a></div>
+        <table class="table table-sm mb-0 small">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for o in recent_orders %}
+              <tr><td><a href="{% url 'admin_order_detail' o.pk %}">{{ o.order_number }}</a></td><td>{{ o.customer_name }}</td><td>₹{{ o.total_amount }}</td><td><span class="badge bg-light text-dark border">{{ o.status }}</span></td></tr>
+            {% empty %}<tr><td colspan="4" class="text-muted text-center py-3">No orders yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-2 text-danger">Low Stock Alert (&le; 5)</h2>
+        {% for p in low_stock_products %}
+          <div class="d-flex justify-content-between small border-bottom py-2">
+            <a href="{% url 'admin_product_edit' p.pk %}" class="text-decoration-none text-dark">{{ p.name }}</a>
+            <span class="badge bg-danger-subtle text-danger">{{ p.stock_quantity }} left</span>
+          </div>
+        {% empty %}<p class="small text-muted mb-0">All products well stocked.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

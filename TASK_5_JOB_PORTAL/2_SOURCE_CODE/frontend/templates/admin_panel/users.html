@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+  <h1 class="h4 fw-bold mb-3">All Users & Employers</h1>
+  <div class="card-clean overflow-hidden">
+    <table class="table mb-0 small">
+      <thead class="table-light"><tr><th class="ps-3">User</th><th>Email</th><th>Role</th><th>Company / Location</th><th>Joined</th></tr></thead>
+      <tbody>
+        {% for p in profiles %}
+          <tr>
+            <td class="ps-3 fw-semibold">{{ p.user.get_full_name|default:p.user.username }} <span class="text-muted fw-normal">@{{ p.user.username }}</span></td>
+            <td>{{ p.user.email }}</td>
+            <td><span class="badge bg-primary-subtle text-primary">{{ p.get_role_display }}</span></td>
+            <td>{{ p.company_name|default:p.location|default:"—" }}</td>
+            <td>{{ p.created_at|date:"M d, Y" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

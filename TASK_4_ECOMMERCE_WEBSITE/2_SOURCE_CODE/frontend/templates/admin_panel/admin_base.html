@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <div class="admin-sidebar">
+        <div class="text-white-50 small text-uppercase fw-semibold px-2 mb-2">Store Admin</div>
+        <nav class="nav flex-column">
+          <a class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}" href="{% url 'admin_dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+          <a class="nav-link {% if 'product' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'admin_products' %}"><i class="bi bi-box-seam me-2"></i>Products & Inventory</a>
+          <a class="nav-link {% if 'categor' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'admin_categories' %}"><i class="bi bi-tags me-2"></i>Categories</a>
+          <a class="nav-link {% if 'order' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'admin_orders' %}"><i class="bi bi-receipt me-2"></i>Orders</a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'admin_customers' %}active{% endif %}" href="{% url 'admin_customers' %}"><i class="bi bi-people me-2"></i>Customers</a>
+        </nav>
+      </div>
+    </div>
+    <div class="col-lg-9">
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

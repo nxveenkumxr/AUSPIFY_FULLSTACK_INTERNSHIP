@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 780px;">
+    <h1 class="h4 fw-bold mb-3">{{ page_title }}</h1>
+    <form method="post">{% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label small fw-medium">Job Title *</label>{{ form.title }}</div>
+        <div class="col-md-6"><label class="form-label small fw-medium">Company Name *</label>{{ form.company_name }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Location *</label>{{ form.location }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Job Type *</label>{{ form.job_type }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Experience Level *</label>{{ form.experience_level }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Min Salary (₹)</label>{{ form.salary_min }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Max Salary (₹)</label>{{ form.salary_max }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Deadline *</label>{{ form.application_deadline }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Required Skills *</label>{{ form.required_skills }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Job Description *</label>{{ form.description }}</div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-jp px-4">Save Job Posting</button>
+        <a href="{% url 'employer_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

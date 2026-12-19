@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Kumar S — Junior Full Stack Developer | Python &amp; Django Developer</title>
+  <meta name="description" content="Portfolio of Naveen Kumar S — Junior Full Stack Developer specializing in Python, Django, MySQL, HTML5, CSS3, JavaScript, and Bootstrap 5. B.E. CSE (Honours), 2026." />
+  <meta name="author" content="Naveen Kumar S" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%' y='54%' font-size='44' font-family='sans-serif' font-weight='800' fill='%2338bdf8' dominant-baseline='middle' text-anchor='middle'>NK</text></svg>" />
+  <script>(function(){document.documentElement.setAttribute("data-bs-theme",localStorage.getItem("nk_portfolio_theme")||"light");})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=optional" /></noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .site-header{background:rgba(15,23,42,.95);border-bottom:1px solid rgba(255,255,255,.08)}
+    .hero-section{background:radial-gradient(circle at 80% 20%,rgba(37,99,235,.25) 0%,transparent 45%),linear-gradient(160deg,#0f172a 0%,#172554 55%,#0f172a 100%);color:#f8fafc;padding:5.5rem 0 4.75rem}
+    .hero-title{font-size:clamp(2.35rem,5vw,3.6rem);font-weight:800;line-height:1.08;color:#fff}
+    .hero-subtitle{font-size:1.2rem;font-weight:600;color:#93c5fd}
+    .skip-link{position:absolute;left:-9999px;top:0}
+  </style>
+  <link rel="stylesheet" href="css/styles.min.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Inline SVG Icon Sprite (replaces Bootstrap Icons webfont & CSS) -->
+  <svg id="ic-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol>
+    <symbol id="ic-file-dl" viewBox="0 0 16 16"><path d="M8.5 6.5a.5.5 0 0 0-1 0v3.793L6.354 9.146a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 10.293z"/><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></symbol>
+    <symbol id="ic-arrow-up" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol>
+    <symbol id="ic-linkedin" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></symbol>
+    <symbol id="ic-envelope" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/></symbol>
+    <symbol id="ic-check-circle" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 16 16"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/></symbol>
+    <symbol id="ic-android" viewBox="0 0 16 16"><path d="m10.213 1.471.691-1.26q.069-.124-.048-.192-.128-.057-.195.058l-.7 1.27A4.8 4.8 0 0 0 8.005.941q-1.032 0-1.956.404l-.7-1.27Q5.281-.037 5.154.02q-.117.069-.049.193l.691 1.259a4.25 4.25 0 0 0-1.673 1.476A3.7 3.7 0 0 0 3.5 5.02h9q0-1.125-.623-2.072a4.27 4.27 0 0 0-1.664-1.476ZM6.22 3.303a.37.37 0 0 1-.267.11.35.35 0 0 1-.263-.11.37.37 0 0 1-.107-.264.37.37 0 0 1 .107-.265.35.35 0 0 1 .263-.11q.155 0 .267.11a.36.36 0 0 1 .112.265.36.36 0 0 1-.112.264m4.101 0a.35.35 0 0 1-.262.11.37.37 0 0 1-.268-.11.36.36 0 0 1-.112-.264q0-.154.112-.265a.37.37 0 0 1 .268-.11q.155 0 .262.11a.37.37 0 0 1 .107.265q0 .153-.107.264M3.5 11.77q0 .441.311.75.311.306.76.307h.758l.01 2.182q0 .414.292.703a.96.96 0 0 0 .7.288.97.97 0 0 0 .71-.288.95.95 0 0 0 .292-.703v-2.182h1.343v2.182q0 .414.292.703a.97.97 0 0 0 .71.288.97.97 0 0 0 .71-.288.95.95 0 0 0 .292-.703v-2.182h.76q.436 0 .749-.308.31-.307.311-.75V5.365h-9z"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 16 16"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z"/></symbol>
+    <symbol id="ic-layout" viewBox="0 0 16 16"><path d="M14 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zM2 1a1 1 0 0 0-1 1v1h14V2a1 1 0 0 0-1-1zM1 4v10a1 1 0 0 0 1 1h2V4zm4 0v11h9a1 1 0 0 0 1-1V4z"/></symbol>
+    <symbol id="ic-cpu" viewBox="0 0 16 16"><path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0m-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3z"/></symbol>
+    <symbol id="ic-db" viewBox="0 0 16 16"><path d="M4.318 2.687C5.234 2.271 6.536 2 8 2s2.766.27 3.682.687C12.644 3.125 13 3.627 13 4c0 .374-.356.875-1.318 1.313C10.766 5.729 9.464 6 8 6s-2.766-.27-3.682-.687C3.356 4.875 3 4.373 3 4c0-.374.356-.875 1.318-1.313M14 4c0-1.007-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1s-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4v9c0 1.007.875 1.755 1.904 2.223C4.978 15.71 6.427 16 8 16s3.022-.289 4.096-.777C13.125 14.755 14 14.007 14 13z"/></symbol>
+    <symbol id="ic-git" viewBox="0 0 16 16"><path d="M15.698 7.287 8.712.302a1.03 1.03 0 0 0-1.457 0l-1.45 1.45 1.84 1.84a1.223 1.223 0 0 1 1.55 1.56l1.773 1.774a1.224 1.224 0 0 1 1.267 2.025 1.226 1.226 0 0 1-2.002-1.334L8.58 5.963v4.353a1.226 1.226 0 1 1-1.008-.036V5.887a1.226 1.226 0 0 1-.666-1.608L5.093 2.465l-4.79 4.79a1.03 1.03 0 0 0 0 1.457l6.986 6.986a1.03 1.03 0 0 0 1.457 0l6.953-6.953a1.03 1.03 0 0 0 0-1.457"/></symbol>
+  </svg>
+
+  <!-- Navbar -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+          <span class="brand-mark">NK</span>
+          <span>
+            <span class="brand-name d-block lh-1 fs-6 fw-bold">Naveen Kumar S</span>
+            <small class="text-white-50" style="font-size: 0.7rem;">Full Stack · Python &amp; Django</small>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" id="navToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="primaryNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#civicconnect">CivicConnect</a></li>
+            <li class="nav-item"><a class="nav-link" href="#auspify-projects">Auspify Tasks</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0 d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-light" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+                <svg class="ic" aria-hidden="true"><use id="themeIconUse" href="#ic-moon"/></svg>
+              </button>
+              <a class="btn btn-primary btn-sm px-3 fw-semibold" href="assets/Naveen-Kumar-Resume.pdf" download="Naveen-Kumar-Resume.pdf">
+                <svg class="ic me-1" aria-hidden="true"><use href="#ic-file-dl"/></svg>Resume
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="hero-badge mb-3">
+              <span class="status-dot"></span>
+              Open to Junior Full Stack &amp; Python/Django Roles
+            </span>
+            <h1 class="hero-title mb-2">Naveen Kumar S</h1>
+            <p class="hero-subtitle mb-3">Junior Full Stack Developer · Python &amp; Django Developer</p>
+            <p class="text-light opacity-75 fs-6 mb-4" style="max-width: 580px;">
+              B.E. Computer Science and Engineering (Honours) graduate from M.I.E.T Engineering College, Trichy (2026, CGPA 8.16). I build clean, database-backed web applications using HTML5, CSS3, JavaScript, Bootstrap 5, Python, Django, and MySQL.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="#civicconnect" class="btn btn-primary btn-lg px-4 fw-semibold">
+                View Projects <svg class="ic ms-1" aria-hidden="true"><use href="#ic-arrow-right"/></svg>
+              </a>
+              <a href="assets/Naveen-Kumar-Resume.pdf" download="Naveen-Kumar-Resume.pdf" class="btn btn-outline-light btn-lg px-4">
+                <svg class="ic me-2" aria-hidden="true"><use href="#ic-download"/></svg>Download Resume
+              </a>
+            </div>
+            <div class="d-flex flex-wrap gap-4 small">
+              <a href="https://github.com/nxveenkumxr" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                <svg class="ic me-1" aria-hidden="true"><use href="#ic-github"/></svg> github.com/nxveenkumxr
+              </a>
+              <a href="https://www.linkedin.com/in/naveen-kumar-s-785nks" target="_blank" rel="noopener noreferrer" class="text-light text-decoration-none">
+                <svg class="ic me-1 text-info" aria-hidden="true"><use href="#ic-linkedin"/></svg> LinkedIn
+              </a>
+              <a href="mailto:naveenkumarsri785@gmail.com" class="text-light text-decoration-none">
+                <svg class="ic me-1" aria-hidden="true"><use href="#ic-envelope"/></svg> naveenkumarsri785@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-avatar-card text-center">
+              <div class="hero-avatar-ring" aria-label="Naveen Kumar S Profile Avatar">NK</div>
+              <div class="fw-bold fs-5 text-white">Naveen Kumar S</div>
+              <div class="small text-info mb-1">Taramani, Chennai · Pudukkottai, TN</div>
+              <div class="small text-white-50">Profile photo slot (replace with headshot anytime)</div>
+              <div class="hero-meta-grid">
+                <div class="hero-meta-item">
+                  <div class="small text-white-50">Degree</div>
+                  <div class="fw-semibold text-white small">B.E. CSE (Hons)</div>
+                </div>
+                <div class="hero-meta-item">
+                  <div class="small text-white-50">CGPA</div>
+                  <div class="fw-semibold text-white small">8.16 / 10 (2026)</div>
+                </div>
+                <div class="hero-meta-item">
+                  <div class="small text-white-50">Core Stack</div>
+                  <div class="fw-semibold text-white small">Django · MySQL</div>
+                </div>
+                <div class="hero-meta-item">
+                  <div class="small text-white-50">Internships</div>
+                  <div class="fw-semibold text-white small">VDart · Auspify</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-block section-alt" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start reveal">
+          <div class="col-lg-5">
+            <span class="section-eyebrow">01 / About</span>
+            <h2 class="section-title mt-2 mb-3">Practical full-stack engineering with clean database design.</h2>
+            <p class="text-body-secondary mb-3">
+              I am <strong>Naveen Kumar S</strong> from <strong>Pudukkottai, Tamil Nadu</strong>, currently living in <strong>Taramani, Chennai</strong>. I graduated in 2026 with a B.E. in Computer Science and Engineering (Honours) from M.I.E.T Engineering College, Trichy (CGPA 8.16).
+            </p>
+            <p class="text-body-secondary mb-0">
+              My career objective is to contribute as a Junior Full Stack or Python/Django Developer—building maintainable, responsive web interfaces backed by normalized relational databases, role-based access control, and reliable CRUD workflows.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="surface-card h-100">
+                  <svg class="ic text-primary fs-4 mb-2 d-block" aria-hidden="true"><use href="#ic-layout"/></svg>
+                  <h3 class="h6 fw-bold mb-1">Frontend Interfaces</h3>
+                  <p class="small text-body-secondary mb-0">Responsive layouts, clean navigation, dashboards, and validated forms with HTML5, CSS3, JavaScript, and Bootstrap 5.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="surface-card h-100">
+                  <svg class="ic text-primary fs-4 mb-2 d-block" aria-hidden="true"><use href="#ic-cpu"/></svg>
+                  <h3 class="h6 fw-bold mb-1">Backend with Django</h3>
+                  <p class="small text-body-secondary mb-0">MVC/MVT architecture, session authentication, RBAC permissions, file uploads, and REST API endpoints via DRF.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="surface-card h-100">
+                  <svg class="ic text-primary fs-4 mb-2 d-block" aria-hidden="true"><use href="#ic-db"/></svg>
+                  <h3 class="h6 fw-bold mb-1">Relational Databases</h3>
+                  <p class="small text-body-secondary mb-0">Normalized MySQL schemas, foreign keys, unique constraints, Django ORM migrations, and transactional workflows.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="surface-card h-100">
+                  <svg class="ic text-primary fs-4 mb-2 d-block" aria-hidden="true"><use href="#ic-git"/></svg>
+                  <h3 class="h6 fw-bold mb-1">Hands-On Experience</h3>
+                  <p class="small text-body-secondary mb-0">Internship experience at VDart Academy and Auspify Technologies, plus independent Web + Android grievance platform work.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section-block" id="skills">
+      <div class="container reveal">
+        <div class="mb-4">
+          <span class="section-eyebrow">02 / Technical Skills</span>
+          <h2 class="section-title mt-2 mb-2">Skills &amp; Proficiency</h2>
+          <p class="text-body-secondary mb-0">Clearly distinguishing practical project experience from foundational/basic knowledge.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 fw-bold mb-0">Frontend</h3>
+                <span class="mono-tag">Practical</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill">HTML5</span>
+                <span class="tech-pill">CSS3</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">Bootstrap 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 fw-bold mb-0">Backend</h3>
+                <span class="mono-tag">Practical</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Django</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 fw-bold mb-0">Database</h3>
+                <span class="mono-tag">Mixed</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill">MySQL <small class="text-primary">(Practical)</small></span>
+                <span class="tech-pill basic">MongoDB <small>(Basic)</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="surface-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 fw-bold mb-0">Tools &amp; OS</h3>
+                <span class="mono-tag">Workflow</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill">Git</span>
+                <span class="tech-pill">GitHub</span>
+                <span class="tech-pill">VS Code</span>
+                <span class="tech-pill">Linux</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="surface-card d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <h3 class="h6 fw-bold mb-1">Additional Knowledge <span class="badge bg-secondary-subtle text-secondary ms-1">Fundamentals</span></h3>
+                <p class="small text-body-secondary mb-0">Core academic and foundational concepts outside primary daily stack.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill basic">Computer Networking</span>
+                <span class="tech-pill basic">Cloud Computing</span>
+                <span class="tech-pill basic">AWS Fundamentals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Project: CivicConnect -->
+    <section class="section-block section-alt" id="civicconnect">
+      <div class="container reveal">
+        <div class="mb-4">
+          <span class="section-eyebrow">03 / Featured Independent Project</span>
+          <h2 class="section-title mt-2 mb-0">CivicConnect Showcase</h2>
+        </div>
+
+        <div class="civic-spotlight p-4 p-lg-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="civic-logo-wrap">
+                  <img src="assets/screenshots/civicconnect_logo.webp" alt="CivicConnect Emblem" width="56" height="56" loading="lazy" decoding="async" />
+                </div>
+                <div>
+                  <span class="badge bg-info text-dark fw-semibold mb-1">Web Application + Android APK (v2.0.0)</span>
+                  <h3 class="h3 fw-bold text-white mb-0">CivicConnect</h3>
+                  <div class="small text-white-50">Government Grievance Management System</div>
+                </div>
+              </div>
+
+              <p class="text-light opacity-75 mb-3">
+                A digital grievance management platform designed to help citizens submit complaints and track their progress while enabling administrators, department heads, and officers to manage grievance resolution workflows.
+              </p>
+
+              <div class="row g-2 small text-light opacity-90 mb-4">
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Citizen registration &amp; login</div>
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Unique IDs (GRV-YYYY-XXXX)</div>
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Complaint submission &amp; tracking</div>
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Admin &amp; department dashboards</div>
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Officer assignment &amp; priorities</div>
+                <div class="col-sm-6"><svg class="ic text-info me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Native Kotlin Android app (APK)</div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <a href="https://github.com/nxveenkumxr/Government_Grievance" target="_blank" rel="noopener noreferrer" class="btn btn-light fw-semibold">
+                  <svg class="ic me-1" aria-hidden="true"><use href="#ic-github"/></svg> VIEW SOURCE CODE
+                </a>
+                <a href="https://github.com/nxveenkumxr/Government_Grievance/releases/download/v2.0.0/CivicConnect-app-debug.apk" target="_blank" rel="noopener noreferrer" class="btn btn-info text-dark fw-semibold">
+                  <svg class="ic me-1" aria-hidden="true"><use href="#ic-android"/></svg> DOWNLOAD ANDROID APK
+                </a>
+                <button type="button" class="btn btn-outline-light" data-project="civicconnect">
+                  Architecture &amp; Details
+                </button>
+              </div>
+              <div class="small text-white-50">
+                <svg class="ic me-1" aria-hidden="true"><use href="#ic-info"/></svg>Downloadable debug APK release on GitHub Releases (not a Play Store app). No public live web host claimed.
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="civic-arch-box mb-3">
+                <div class="small text-info fw-semibold text-uppercase mb-2">Verified Architecture</div>
+                <div class="d-flex flex-column gap-2 small">
+                  <div class="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                    <strong>Web Portal:</strong> HTML5, CSS3, JS, Bootstrap 5
+                  </div>
+                  <div class="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                    <strong>Android App (<code>android/</code>):</strong> Kotlin, Material 3, Retrofit/JWT, Room, WorkManager
+                  </div>
+                  <div class="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                    <strong>Shared Backend:</strong> Python, Django, DRF, Channels (WebSockets), ReportLab PDF
+                  </div>
+                  <div class="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                    <strong>Database:</strong> MySQL (normalized grievance &amp; audit tables)
+                  </div>
+                </div>
+              </div>
+              <div class="small text-white-50 text-center">
+                Status: <strong class="text-white">Android APK v2.0.0 Release Available</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auspify Internship Projects (Tasks 2, 3, 4, 5 ONLY) -->
+    <section class="section-block" id="auspify-projects">
+      <div class="container reveal">
+        <div class="mb-4">
+          <span class="section-eyebrow">04 / Auspify Internship Portfolio</span>
+          <h2 class="section-title mt-2 mb-2">Auspify Full Stack Development Internship</h2>
+          <p class="text-body-secondary mb-0">
+            Four completed internship tasks built with <strong>HTML5, CSS3, JavaScript, Bootstrap 5, Python, Django, and MySQL</strong>. This portfolio itself is developed as Task 1.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb">
+                <img src="assets/screenshots/task2_sms_dashboard.webp" srcset="assets/screenshots/task2_sms_dashboard_400.webp 400w, assets/screenshots/task2_sms_dashboard.webp 800w" sizes="(max-width: 767px) 100vw, 50vw" alt="Student Management System Dashboard" width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="mono-tag">PROJECT 01 · TASK 2</span>
+                  <span class="status-completed"><svg class="ic me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Completed</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Student Management System</h3>
+                <p class="small text-body-secondary mb-3">A full-stack web application for managing student records, profile photos, attendance logs, and academic information.</p>
+                <ul class="small text-body-secondary ps-3 mb-3">
+                  <li>Admin login/logout &amp; student CRUD operations</li>
+                  <li>Search &amp; filter by department and academic year</li>
+                  <li>Attendance logs &amp; academic marks with auto-grades</li>
+                  <li>Dashboard with department &amp; year statistics</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="tech-pill">HTML5</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">Django</span><span class="tech-pill">MySQL</span>
+                </div>
+                <div class="mt-auto d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <button type="button" class="btn btn-primary btn-sm" data-project="task2">View Details &amp; Screenshot</button>
+                  <span class="status-unavailable"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg>Repo URL unavailable</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb">
+                <img src="assets/screenshots/task3_expense_dashboard.webp" srcset="assets/screenshots/task3_expense_dashboard_400.webp 400w, assets/screenshots/task3_expense_dashboard.webp 800w" sizes="(max-width: 767px) 100vw, 50vw" alt="Expense Tracker Dashboard with Charts" width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="mono-tag">PROJECT 02 · TASK 3</span>
+                  <span class="status-completed"><svg class="ic me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Completed</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Expense Tracker Web Application</h3>
+                <p class="small text-body-secondary mb-3">A personal finance management application with strict per-user isolation for recording income, expenses, and monthly reports.</p>
+                <ul class="small text-body-secondary ps-3 mb-3">
+                  <li>User registration, login, and custom categories</li>
+                  <li>Income &amp; expense CRUD with search and date filters</li>
+                  <li>Monthly financial reports &amp; printable view</li>
+                  <li>Pure JavaScript HTML5 Canvas bar &amp; donut charts</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="tech-pill">JavaScript</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">Django</span><span class="tech-pill">MySQL</span>
+                </div>
+                <div class="mt-auto d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <button type="button" class="btn btn-primary btn-sm" data-project="task3">View Details &amp; Screenshot</button>
+                  <span class="status-unavailable"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg>Repo URL unavailable</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb">
+                <img src="assets/screenshots/task4_ecommerce_home.webp" srcset="assets/screenshots/task4_ecommerce_home_400.webp 400w, assets/screenshots/task4_ecommerce_home.webp 800w" sizes="(max-width: 767px) 100vw, 50vw" alt="E-Commerce Website Home" width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="mono-tag">PROJECT 03 · TASK 4</span>
+                  <span class="status-completed"><svg class="ic me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Completed</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">E-Commerce Website</h3>
+                <p class="small text-body-secondary mb-3">A full-stack online shopping application with product catalog, persistent MySQL cart, Cash on Delivery checkout, and admin tools.</p>
+                <ul class="small text-body-secondary ps-3 mb-3">
+                  <li>Catalog, details, search, category &amp; sort filters</li>
+                  <li>Persistent cart, stock check &amp; COD checkout</li>
+                  <li>Customer profiles and order history tracking</li>
+                  <li>Admin product, inventory, and order status panel</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="tech-pill">HTML5</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">Django</span><span class="tech-pill">MySQL</span>
+                </div>
+                <div class="mt-auto d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <button type="button" class="btn btn-primary btn-sm" data-project="task4">View Details &amp; Screenshot</button>
+                  <span class="status-unavailable"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg>Repo URL unavailable</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="project-card">
+              <div class="project-thumb">
+                <img src="assets/screenshots/task5_job_portal_home.webp" srcset="assets/screenshots/task5_job_portal_home_400.webp 400w, assets/screenshots/task5_job_portal_home.webp 800w" sizes="(max-width: 767px) 100vw, 50vw" alt="Job Portal Home Page" width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="mono-tag">PROJECT 04 · TASK 5</span>
+                  <span class="status-completed"><svg class="ic me-1" aria-hidden="true"><use href="#ic-check-circle"/></svg>Completed</span>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Job Portal Application</h3>
+                <p class="small text-body-secondary mb-3">A role-based recruitment platform connecting Job Seekers, Employers, and Administrators with resume uploads and job approvals.</p>
+                <ul class="small text-body-secondary ps-3 mb-3">
+                  <li>Job Seeker registration, resume upload &amp; tracking</li>
+                  <li>Employer job postings &amp; applicant resume downloads</li>
+                  <li>Search/filter by location, job type &amp; salary</li>
+                  <li>Admin dashboard to approve/reject job postings</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="tech-pill">HTML5</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">Django</span><span class="tech-pill">MySQL</span>
+                </div>
+                <div class="mt-auto d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <button type="button" class="btn btn-primary btn-sm" data-project="task5">View Details &amp; Screenshot</button>
+                  <span class="status-unavailable"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg>Repo URL unavailable</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship Experience -->
+    <section class="section-block section-alt" id="experience">
+      <div class="container reveal">
+        <div class="mb-4">
+          <span class="section-eyebrow">05 / Internship Experience</span>
+          <h2 class="section-title mt-2 mb-0">Industry Internships</h2>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item">
+            <div class="surface-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Full Stack Development Intern</h3>
+                  <div class="fw-semibold text-primary">Auspify Technologies</div>
+                </div>
+                <span class="mono-tag">One-month internship program</span>
+              </div>
+              <p class="small text-body-secondary mb-2">Completed four full-stack Django &amp; MySQL tasks during the internship program (current portfolio developed as Task 1):</p>
+              <ul class="small text-body-secondary mb-0">
+                <li>Task 2 — Student Management System</li>
+                <li>Task 3 — Expense Tracker Web Application</li>
+                <li>Task 4 — E-Commerce Website (Cash on Delivery workflow)</li>
+                <li>Task 5 — Job Portal Application (Job Seeker, Employer &amp; Admin RBAC)</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="surface-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Full Stack Development Intern</h3>
+                  <div class="fw-semibold text-primary">VDart Academy</div>
+                </div>
+                <span class="mono-tag">July 2025 – August 2025</span>
+              </div>
+              <p class="small text-body-secondary mb-2"><strong>Project:</strong> Attendance Management System</p>
+              <ul class="small text-body-secondary mb-3">
+                <li>Developed frontend pages using HTML, CSS, and JavaScript.</li>
+                <li>Worked with Django templates and application integration.</li>
+                <li>Implemented attendance-related workflows and MySQL CRUD operations.</li>
+                <li>Developed employee, manager, and admin dashboard interfaces.</li>
+              </ul>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-project="attendance">View Project Details</button>
+              <a href="https://github.com/nxveenkumxr/naveen-attendance-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm ms-1">
+                <svg class="ic me-1" aria-hidden="true"><use href="#ic-github"/></svg>GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Training -->
+    <section class="section-block" id="education">
+      <div class="container reveal">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <span class="section-eyebrow">06 / Education</span>
+            <h2 class="section-title mt-2 mb-3">Academic Background</h2>
+            <div class="surface-card mb-3">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h3 class="h6 fw-bold mb-0">B.E. Computer Science and Engineering (Honours)</h3>
+                <span class="mono-tag">2026</span>
+              </div>
+              <div class="small text-primary fw-medium mb-2">M.I.E.T Engineering College, Trichy</div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tech-pill">CGPA: 8.16</span>
+                <span class="tech-pill">Honours Degree</span>
+              </div>
+            </div>
+            <div class="surface-card mb-3">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h3 class="h6 fw-bold mb-0">Higher Secondary (12th)</h3>
+                  <div class="small text-body-secondary">Government Model Higher Secondary School</div>
+                </div>
+                <span class="mono-tag">65%</span>
+              </div>
+            </div>
+            <div class="surface-card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h3 class="h6 fw-bold mb-0">Secondary School (10th)</h3>
+                  <div class="small text-body-secondary">Government Model Higher Secondary School</div>
+                </div>
+                <span class="mono-tag">74.6%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <span class="section-eyebrow">07 / Training &amp; Resume</span>
+            <h2 class="section-title mt-2 mb-3">Training &amp; Resume</h2>
+            <div class="surface-card mb-3">
+              <h3 class="h6 fw-bold mb-1">Full Stack Development Training</h3>
+              <div class="small text-primary fw-medium mb-1">VDart Academy</div>
+              <p class="small text-body-secondary mb-0">Hands-on exposure to Python, Django, MySQL CRUD operations, and structured web workflows.</p>
+            </div>
+            <div class="surface-card mb-3">
+              <h3 class="h6 fw-bold mb-1">Python Programming &amp; Technical Course</h3>
+              <div class="small text-primary fw-medium mb-1">GR Softtech, Trichy</div>
+              <p class="small text-body-secondary mb-0">Completed structured course training strengthening Python programming and web fundamentals.</p>
+            </div>
+            <div class="surface-card d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <div class="fw-bold small">Resume (PDF)</div>
+                <div class="small text-body-secondary">Preview or download a copy.</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary btn-sm" data-open-resume>Preview</button>
+                <a href="assets/Naveen-Kumar-Resume.pdf" download="Naveen-Kumar-Resume.pdf" class="btn btn-primary btn-sm"><svg class="ic me-1" aria-hidden="true"><use href="#ic-download"/></svg>Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-block section-alt" id="contact">
+      <div class="container reveal">
+        <div class="mb-4">
+          <span class="section-eyebrow">08 / Contact</span>
+          <h2 class="section-title mt-2 mb-2">Get In Touch</h2>
+          <p class="text-body-secondary mb-0">Available for Junior Full Stack Developer and Python/Django opportunities.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5 vstack gap-3">
+            <div class="surface-card d-flex justify-content-between align-items-center gap-2">
+              <div>
+                <div class="small text-body-secondary">Email</div>
+                <a href="mailto:naveenkumarsri785@gmail.com" class="fw-semibold text-decoration-none">naveenkumarsri785@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="copyEmailBtn" title="Copy email" aria-label="Copy email address"><svg class="ic" aria-hidden="true"><use href="#ic-clipboard"/></svg></button>
+            </div>
+            <div class="surface-card">
+              <div class="small text-body-secondary">Phone</div>
+              <a href="tel:+916374597087" class="fw-semibold text-decoration-none">+91 6374597087</a>
+            </div>
+            <div class="surface-card">
+              <div class="small text-body-secondary">Location</div>
+              <div class="fw-semibold">Taramani, Chennai <span class="text-body-secondary fw-normal">(Hometown: Pudukkottai, Tamil Nadu)</span></div>
+            </div>
+            <div class="surface-card d-flex gap-2 flex-wrap">
+              <a href="https://github.com/nxveenkumxr" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm"><svg class="ic me-1" aria-hidden="true"><use href="#ic-github"/></svg>GitHub</a>
+              <a href="https://www.linkedin.com/in/naveen-kumar-s-785nks" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><svg class="ic me-1" aria-hidden="true"><use href="#ic-linkedin"/></svg>LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="surface-card h-100">
+              <h3 class="h5 fw-bold mb-1">Send a Direct Message</h3>
+              <p class="small text-body-secondary mb-3">Opens your email client with a pre-filled inquiry to naveenkumarsri785@gmail.com.</p>
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small fw-semibold">Full Name</label>
+                    <input type="text" class="form-control" id="contactName" minlength="2" required />
+                    <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label small fw-semibold">Email</label>
+                    <input type="email" class="form-control" id="contactEmail" required />
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label small fw-semibold">Subject</label>
+                    <input type="text" class="form-control" id="contactSubject" placeholder="Junior Full Stack Developer Role" required />
+                    <div class="invalid-feedback">Please enter a subject.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label small fw-semibold">Message</label>
+                    <textarea class="form-control" id="contactMessage" rows="4" minlength="10" required></textarea>
+                    <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+                  </div>
+                  <div class="col-12 d-flex align-items-center gap-3">
+                    <button type="submit" class="btn btn-primary px-4"><svg class="ic me-1" aria-hidden="true"><use href="#ic-send"/></svg>Compose Email</button>
+                    <span id="contactStatus" class="small" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <div>&copy; <span id="currentYear"></span> <strong class="text-white">Naveen Kumar S</strong> · Built with HTML5, CSS3, Bootstrap 5 &amp; Vanilla JavaScript</div>
+      <div class="d-flex gap-3">
+        <a href="https://github.com/nxveenkumxr" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/naveen-kumar-s-785nks" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#home">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#ic-arrow-up"/></svg></button>
+
+  <!-- Project Details Modal (Vanilla Accessible Modal) -->
+  <div class="modal fade" id="projectModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="mono-tag d-inline-block mb-1" id="modalProjectCode"></span>
+            <h3 class="modal-title h5 fw-bold mb-0" id="projectModalLabel"></h3>
+            <div class="small text-body-secondary" id="modalProjectSubtitle"></div>
+          </div>
+          <button type="button" class="btn-close" data-modal-close aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalProjectImgWrap" class="mb-3 d-none">
+            <img id="modalProjectImg" alt="Project preview" />
+          </div>
+          <p class="text-body-secondary mb-3" id="modalProjectDesc"></p>
+          <div id="modalProjectArchWrap" class="alert alert-primary small d-none">
+            <strong>Web &amp; Android Architecture:</strong> <span id="modalProjectArch"></span>
+          </div>
+          <h4 class="h6 fw-bold mb-2">Verified Features</h4>
+          <ul class="small mb-3" id="modalProjectFeatures"></ul>
+          <h4 class="h6 fw-bold mb-2">Technology Stack</h4>
+          <div class="d-flex flex-wrap gap-2" id="modalProjectStack"></div>
+        </div>
+        <div class="modal-footer justify-content-between flex-wrap gap-2">
+          <div id="modalProjectLinks" class="d-flex flex-wrap gap-2"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-modal-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal fade" id="resumePreviewModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="resumePreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="resumePreviewModalLabel">Naveen Kumar S — Resume</h3>
+          <button type="button" class="btn-close" data-modal-close aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-2">
+          <iframe id="resumePreviewFrame" data-src="assets/Naveen-Kumar-Resume.pdf" title="Resume PDF" class="w-100 border rounded" style="height: 70vh;"></iframe>
+        </div>
+        <div class="modal-footer">
+          <a href="assets/Naveen-Kumar-Resume.pdf" download="Naveen-Kumar-Resume.pdf" class="btn btn-primary btn-sm"><svg class="ic me-1" aria-hidden="true"><use href="#ic-download"/></svg>Download PDF</a>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-modal-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.min.js" defer></script>
+</body>
+</html>

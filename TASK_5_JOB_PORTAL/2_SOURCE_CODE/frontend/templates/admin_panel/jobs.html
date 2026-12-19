@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Approve Jobs{% endblock %}
+{% block content %}
+  <h1 class="h4 fw-bold mb-3">All Job Postings</h1>
+  <div class="card-clean overflow-hidden">
+    <table class="table mb-0 small align-middle">
+      <thead class="table-light"><tr><th class="ps-3">Title</th><th>Company</th><th>Type</th><th>Apps</th><th>Status</th><th class="text-end pe-3">Action</th></tr></thead>
+      <tbody>
+        {% for j in jobs %}
+          <tr>
+            <td class="ps-3 fw-semibold"><a href="{% url 'job_detail' j.pk %}">{{ j.title }}</a></td>
+            <td>{{ j.company_name }}</td><td>{{ j.job_type }}</td><td>{{ j.app_count }}</td>
+            <td><span class="badge bg-{% if j.status == 'Approved' %}success{% elif j.status == 'Rejected' %}danger{% else %}warning text-dark{% endif %}">{{ j.status }}</span></td>
+            <td class="text-end pe-3">
+              <form method="post" action="{% url 'admin_job_status' j.pk %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="Approved"><button class="btn btn-sm btn-success">Approve</button></form>
+              <form method="post" action="{% url 'admin_job_status' j.pk %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="Rejected"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

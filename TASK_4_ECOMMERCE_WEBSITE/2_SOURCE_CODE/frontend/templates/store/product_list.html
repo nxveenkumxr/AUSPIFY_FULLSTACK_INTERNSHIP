@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-3">Filter Products</h2>
+        <form method="get">
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Search</label>
+            <input type="text" name="q" value="{{ search_query }}" class="form-control form-control-sm" placeholder="Product name...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Category</label>
+            <select name="category" class="form-select form-select-sm">
+              <option value="">All Categories</option>
+              {% for cat in categories %}
+                <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Sort By</label>
+            <select name="sort" class="form-select form-select-sm">
+              <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest</option>
+              <option value="price_low" {% if selected_sort == "price_low" %}selected{% endif %}>Price: Low to High</option>
+              <option value="price_high" {% if selected_sort == "price_high" %}selected{% endif %}>Price: High to Low</option>
+            </select>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-accent btn-sm">Apply Filters</button>
+            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 fw-bold mb-0">All Products</h1>
+        <span class="small text-muted">{{ result_count }} items found</span>
+      </div>
+      <div class="row g-4">
+        {% for product in page_obj %}
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card">
+              <a href="{% url 'product_detail' product.slug %}" class="product-thumb text-decoration-none">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                  <i class="bi bi-box-seam" style="font-size: 3.5rem;"></i>
+                {% endif %}
+              </a>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="small text-muted mb-1">{{ product.category.name }}</div>
+                <a href="{% url 'product_detail' product.slug %}" class="fw-bold text-dark text-decoration-none mb-1">{{ product.name }}</a>
+                <div class="small text-muted mb-2">
+                  {% if product.in_stock %}<span class="text-success">{{ product.stock_quantity }} in stock</span>{% else %}<span class="text-danger">Out of stock</span>{% endif %}
+                </div>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold fs-5">₹{{ product.price|floatformat:2 }}</span>
+                  {% if product.in_stock %}
+                    <form method="post" action="{% url 'cart_add' product.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-accent">Add</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12"><div class="card-clean p-5 text-center text-muted">No products match your search.</div></div>
+        {% endfor %}
+      </div>
+      {% if page_obj.has_other_pages %}
+        <nav class="mt-4 d-flex justify-content-center">
+          <ul class="pagination pagination-sm">
+            {% if page_obj.has_previous %}
+              <li class="page-item"><a class="page-link" href="?q={{ search_query }}&category={{ selected_category }}&sort={{ selected_sort }}&page={{ page_obj.previous_page_number }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+              <li class="page-item"><a class="page-link" href="?q={{ search_query }}&category={{ selected_category }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}">Next</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Applicants{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Applicants for {{ job.title }}</h1>
+    <a href="{% url 'employer_dashboard' %}" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  </div>
+  <div class="card-clean overflow-hidden">
+    <div class="table-responsive">
+      <table class="table mb-0 small align-middle">
+        <thead class="table-light"><tr><th class="ps-3">Applicant</th><th>Skills</th><th>Cover Letter</th><th>Resume</th><th>Update Status</th></tr></thead>
+        <tbody>
+          {% for app in applications %}
+            <tr>
+              <td class="ps-3"><strong>{{ app.applicant.get_full_name|default:app.applicant.username }}</strong><div class="text-muted">{{ app.applicant.email }}</div></td>
+              <td>{{ app.applicant.profile.skills|default:"—" }}</td>
+              <td style="max-width: 240px;">{{ app.cover_letter|truncatechars:100|default:"—" }}</td>
+              <td>{% if app.resume %}<a href="{% url 'download_resume' app.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>Resume</a>{% else %}<span class="text-muted">None</span>{% endif %}</td>
+              <td>
+                <form method="post" action="{% url 'employer_update_application' app.pk %}" class="d-flex gap-1">
+                  {% csrf_token %}
+                  <select name="status" class="form-select form-select-sm">
+                    {% for v, l in status_choices %}<option value="{{ v }}" {% if app.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                  </select>
+                  <button class="btn btn-sm btn-jp">Save</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No applications received yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+  <h1 class="h3 fw-bold mb-4">Shopping Cart</h1>
+  {% if items %}
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card-clean overflow-hidden">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr><th class="ps-4">Product</th><th>Price</th><th style="width: 160px;">Quantity</th><th class="text-end">Total</th><th class="pe-3"></th></tr>
+              </thead>
+              <tbody>
+                {% for item in items %}
+                  <tr>
+                    <td class="ps-4">
+                      <a href="{% url 'product_detail' item.product.slug %}" class="fw-semibold text-dark text-decoration-none">{{ item.product.name }}</a>
+                      <div class="small text-muted">Available: {{ item.product.stock_quantity }}</div>
+                    </td>
+                    <td>₹{{ item.product.price|floatformat:2 }}</td>
+                    <td>
+                      <form method="post" action="{% url 'cart_update' item.pk %}" class="d-flex gap-1">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock_quantity }}" class="form-control form-control-sm">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+                      </form>
+                    </td>
+                    <td class="text-end fw-bold">₹{{ item.line_total|floatformat:2 }}</td>
+                    <td class="text-end pe-3">
+                      <form method="post" action="{% url 'cart_remove' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-link text-danger p-0"><i class="bi bi-trash"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-clean p-4">
+          <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+          <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div>
+          <div class="d-flex justify-content-between mb-2 small text-muted"><span>Delivery</span><span class="text-success">Free</span></div>
+          <div class="d-flex justify-content-between mb-3 small text-muted"><span>Payment</span><span>Cash on Delivery</span></div>
+          <hr>
+          <div class="d-flex justify-content-between fs-5 fw-bold mb-4"><span>Total</span><span>₹{{ subtotal|floatformat:2 }}</span></div>
+          <a href="{% url 'checkout' %}" class="btn btn-accent w-100 py-2 fw-semibold">Proceed to Checkout</a>
+          <a href="{% url 'product_list' %}" class="btn btn-outline-secondary w-100 mt-2 btn-sm">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="card-clean p-5 text-center">
+      <i class="bi bi-cart-x fs-1 text-muted mb-2 d-block"></i>
+      <h2 class="h5 fw-bold">Your cart is empty</h2>
+      <p class="text-muted small mb-4">Add some products to get started.</p>
+      <a href="{% url 'product_list' %}" class="btn btn-accent px-4">Browse Products</a>
+    </div>
+  {% endif %}
+{% endblock %}

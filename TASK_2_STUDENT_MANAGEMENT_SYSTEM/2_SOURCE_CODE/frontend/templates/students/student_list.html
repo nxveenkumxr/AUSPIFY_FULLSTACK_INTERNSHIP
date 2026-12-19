@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block page_heading %}Students Directory{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'student_create' %}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-lg me-1"></i> Add Student
+  </a>
+{% endblock %}
+
+{% block content %}
+  <!-- Search & Filters -->
+  <div class="card-clean p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label for="searchInput" class="form-label small fw-medium mb-1">Search</label>
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" id="searchInput" name="q" value="{{ search_query }}" class="form-control" placeholder="ID, name, email, or phone...">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label for="deptFilter" class="form-label small fw-medium mb-1">Department</label>
+        <select id="deptFilter" name="department" class="form-select">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept.pk }}" {% if selected_department == dept.pk|stringformat:"s" %}selected{% endif %}>
+              {{ dept.name }} ({{ dept.code }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="yearFilter" class="form-label small fw-medium mb-1">Year</label>
+        <select id="yearFilter" name="year" class="form-select">
+          <option value="">All Years</option>
+          {% for val, label in year_choices %}
+            <option value="{{ val }}" {% if selected_year == val|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary" title="Reset filters">
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div class="card-clean">
+    <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center">
+      <span class="small text-muted">Showing <strong>{{ page_obj.object_list|length }}</strong> of <strong>{{ result_count }}</strong> students</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-clean mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Student</th>
+            <th>Student ID</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Phone</th>
+            <th>Admission Date</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in page_obj %}
+            <tr>
+              <td class="ps-4">
+                <div class="d-flex align-items-center gap-2">
+                  {% if student.profile_image %}
+                    <img src="{{ student.profile_image.url }}" alt="{{ student.full_name }}" class="avatar-circle">
+                  {% else %}
+                    <span class="avatar-circle">{{ student.initials }}</span>
+                  {% endif %}
+                  <div>
+                    <a href="{% url 'student_detail' student.pk %}" class="fw-semibold text-decoration-none text-dark">{{ student.full_name }}</a>
+                    <div class="small text-muted">{{ student.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge bg-light text-dark border">{{ student.student_id }}</span></td>
+              <td>{{ student.department.name }}</td>
+              <td>{{ student.get_year_of_study_display }}</td>
+              <td>{{ student.phone_number }}</td>
+              <td>{{ student.admission_date|date:"M d, Y" }}</td>
+              <td class="text-end pe-4">
+                <div class="btn-group btn-group-sm">
+                  <a href="{% url 'student_detail' student.pk %}" class="btn btn-outline-primary" title="View Profile"><i class="bi bi-eye"></i></a>
+                  <a href="{% url 'student_edit' student.pk %}" class="btn btn-outline-secondary" title="Edit"><i class="bi bi-pencil"></i></a>
+                  <a href="{% url 'student_delete' student.pk %}" class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7" class="text-center text-muted py-5">
+                <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                No students match your current criteria.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <div class="p-3 border-top d-flex justify-content-center">
+        <nav aria-label="Student pagination">
+          <ul class="pagination pagination-sm mb-0">
+            {% if page_obj.has_previous %}
+              <li class="page-item"><a class="page-link" href="?q={{ search_query }}&department={{ selected_department }}&year={{ selected_year }}&page={{ page_obj.previous_page_number }}">Previous</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+              <li class="page-item"><a class="page-link" href="?q={{ search_query }}&department={{ selected_department }}&year={{ selected_year }}&page={{ page_obj.next_page_number }}">Next</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

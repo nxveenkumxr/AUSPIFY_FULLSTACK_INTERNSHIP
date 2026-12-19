@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 fw-bold mb-0">Employer Dashboard</h1>
+    <a href="{% url 'employer_job_create' %}" class="btn btn-jp btn-sm"><i class="bi bi-plus-lg me-1"></i>Post New Job</a>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card-clean p-3"><div class="small text-muted">Total Jobs</div><div class="h3 fw-bold mb-0">{{ total_jobs }}</div></div></div>
+    <div class="col-md-3"><div class="card-clean p-3"><div class="small text-muted">Approved</div><div class="h3 fw-bold text-success mb-0">{{ approved_jobs }}</div></div></div>
+    <div class="col-md-3"><div class="card-clean p-3"><div class="small text-muted">Pending Approval</div><div class="h3 fw-bold text-warning mb-0">{{ pending_jobs }}</div></div></div>
+    <div class="col-md-3"><div class="card-clean p-3"><div class="small text-muted">Total Applicants</div><div class="h3 fw-bold text-primary mb-0">{{ total_apps }}</div></div></div>
+  </div>
+  <div class="card-clean overflow-hidden">
+    <div class="p-3 border-bottom fw-bold">Your Job Postings</div>
+    <div class="table-responsive">
+      <table class="table mb-0 small align-middle">
+        <thead class="table-light"><tr><th class="ps-3">Title</th><th>Location</th><th>Type</th><th>Status</th><th>Applicants</th><th class="text-end pe-3">Actions</th></tr></thead>
+        <tbody>
+          {% for j in jobs %}
+            <tr>
+              <td class="ps-3 fw-semibold">{{ j.title }}</td><td>{{ j.location }}</td><td>{{ j.job_type }}</td>
+              <td><span class="badge bg-{% if j.status == 'Approved' %}success{% elif j.status == 'Rejected' %}danger{% else %}warning text-dark{% endif %}">{{ j.status }}</span></td>
+              <td><a href="{% url 'employer_job_applicants' j.pk %}" class="fw-semibold">{{ j.app_count }} view</a></td>
+              <td class="text-end pe-3">
+                <a href="{% url 'employer_job_edit' j.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                <form method="post" action="{% url 'employer_job_delete' j.pk %}" class="d-inline" data-confirm="Delete this job posting?">{% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+              </td>
+            </tr>
+          {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No jobs posted yet.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

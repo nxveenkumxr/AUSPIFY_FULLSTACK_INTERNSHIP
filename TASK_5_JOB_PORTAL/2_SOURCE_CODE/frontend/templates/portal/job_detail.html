@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card-clean p-4">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <span class="badge bg-primary-subtle text-primary">{{ job.job_type }}</span>
+          <span class="badge bg-light text-dark border">{{ job.experience_level }}</span>
+          <span class="badge bg-{% if job.status == 'Approved' %}success{% elif job.status == 'Rejected' %}danger{% else %}warning text-dark{% endif %}">{{ job.status }}</span>
+        </div>
+        <h1 class="h2 fw-bold mb-1">{{ job.title }}</h1>
+        <p class="text-muted mb-3">{{ job.company_name }} &bull; {{ job.location }} &bull; <strong class="text-success">{{ job.salary_display }}</strong></p>
+        <h2 class="h6 fw-bold">Job Description</h2>
+        <p class="mb-4" style="white-space: pre-line;">{{ job.description }}</p>
+        <h2 class="h6 fw-bold">Required Skills</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">{% for s in job.skill_list %}<span class="skill-tag">{{ s }}</span>{% endfor %}</div>
+        <div class="small text-muted">Application Deadline: <strong>{{ job.application_deadline|date:"M d, Y" }}</strong></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-clean p-4">
+        <h2 class="h5 fw-bold mb-3">Apply for this Role</h2>
+        {% if user.is_authenticated %}
+          {% if user_role == "seeker" %}
+            {% if already_applied %}
+              <div class="alert alert-success small mb-0"><i class="bi bi-check-circle me-1"></i>You have already applied! <a href="{% url 'seeker_applications' %}">Track status</a>.</div>
+            {% else %}
+              <form method="post" action="{% url 'apply_job' job.pk %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3"><label class="form-label small fw-medium">Cover Letter</label>{{ form.cover_letter }}</div>
+                <div class="mb-3"><label class="form-label small fw-medium">Resume (PDF/DOC/DOCX)</label>{{ form.resume }}<div class="form-text">Leave blank to reuse your profile resume.</div></div>
+                <button class="btn btn-jp w-100 fw-semibold">Submit Application</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <p class="small text-muted mb-0">Signed in as <strong>{{ user_role }}</strong>. Only Job Seekers can submit applications.</p>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted">Please sign in as a Job Seeker to apply.</p>
+          <a href="{% url 'login' %}?next={% url 'job_detail' job.pk %}" class="btn btn-jp w-100">Login to Apply</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

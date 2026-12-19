@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}All Applications{% endblock %}
+{% block content %}
+  <h1 class="h4 fw-bold mb-3">All Job Applications</h1>
+  <div class="card-clean overflow-hidden">
+    <table class="table mb-0 small">
+      <thead class="table-light"><tr><th class="ps-3">Job</th><th>Applicant</th><th>Applied</th><th>Status</th><th>Resume</th></tr></thead>
+      <tbody>
+        {% for a in applications %}
+          <tr>
+            <td class="ps-3 fw-semibold">{{ a.job.title }} ({{ a.job.company_name }})</td>
+            <td>{{ a.applicant.username }}</td>
+            <td>{{ a.applied_at|date:"M d, Y" }}</td>
+            <td><span class="badge bg-light text-dark border">{{ a.status }}</span></td>
+            <td>{% if a.resume %}<a href="{% url 'download_resume' a.pk %}">Download</a>{% else %}—{% endif %}</td>
+          </tr>
+        {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No applications yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

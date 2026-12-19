@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 680px;">
+    <h1 class="h4 fw-bold mb-3">Job Seeker Profile & Resume</h1>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="row g-3">
+        <div class="col-sm-6"><label class="form-label small fw-medium">First Name</label>{{ form.first_name }}</div>
+        <div class="col-sm-6"><label class="form-label small fw-medium">Last Name</label>{{ form.last_name }}</div>
+        <div class="col-sm-6"><label class="form-label small fw-medium">Email</label>{{ form.email }}</div>
+        <div class="col-sm-6"><label class="form-label small fw-medium">Phone</label>{{ form.phone }}</div>
+        <div class="col-sm-6"><label class="form-label small fw-medium">Location</label>{{ form.location }}</div>
+        <div class="col-sm-6"><label class="form-label small fw-medium">Skills</label>{{ form.skills }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Bio</label>{{ form.bio }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Resume (PDF/DOC/DOCX)</label>{{ form.resume }}
+          {% if profile.resume %}<div class="small text-success mt-1">Current resume: {{ profile.resume.name }}</div>{% endif %}
+        </div>
+      </div>
+      <button class="btn btn-jp mt-4 px-4">Save Profile</button>
+    </form>
+  </div>
+{% endblock %}

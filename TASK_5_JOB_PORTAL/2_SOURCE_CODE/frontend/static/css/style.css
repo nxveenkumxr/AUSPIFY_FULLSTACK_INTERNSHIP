@@ -1,0 +1,62 @@
+:root {
+  --jp-primary: #4f46e5;
+  --jp-primary-dark: #3730a3;
+  --jp-navy: #1e1b4b;
+  --jp-bg: #f5f6fb;
+  --jp-border: #e2e4f0;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--jp-bg);
+  color: #0f172a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+.jp-navbar { background: var(--jp-navy); }
+.btn-jp { background: var(--jp-primary); border-color: var(--jp-primary); color: #fff; }
+.btn-jp:hover { background: var(--jp-primary-dark); border-color: var(--jp-primary-dark); color: #fff; }
+.jp-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 60%, #6366f1 100%);
+  color: #fff;
+  border-radius: 1.2rem;
+  padding: 3rem 2.5rem;
+}
+.card-clean {
+  background: #fff;
+  border: 1px solid var(--jp-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 3px rgba(30, 27, 75, 0.05);
+}
+.job-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.job-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(30, 27, 75, 0.08); }
+.skill-tag { background: #eef2ff; color: #3730a3; font-size: 0.76rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 500; display: inline-block; }
+.jp-footer { background: var(--jp-navy); color: #c7d2fe; margin-top: 3rem; }
+
+/* Dark Theme Support */
+[data-bs-theme="dark"] {
+  --jp-bg: #0f0e21;
+  --jp-border: #2e2a5c;
+}
+[data-bs-theme="dark"] body {
+  background: #0f0e21;
+  color: #eef2ff;
+}
+[data-bs-theme="dark"] .card-clean {
+  background: #1a1736;
+  border-color: #2e2a5c;
+  color: #eef2ff;
+}
+[data-bs-theme="dark"] .text-dark {
+  color: #eef2ff !important;
+}
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .table-light {
+  background-color: #26224d !important;
+  color: #eef2ff !important;
+}
+[data-bs-theme="dark"] .skill-tag {
+  background: #312e81;
+  color: #e0e7ff;
+}

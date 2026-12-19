@@ -1,0 +1,23 @@
+{% extends "admin_panel/admin_base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block admin_content %}
+  <div class="card-clean p-4">
+    <h1 class="h4 fw-bold mb-3">{{ page_title }}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-8"><label class="form-label small fw-medium">Product Name *</label>{{ form.name }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Category *</label>{{ form.category }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Price (₹) *</label>{{ form.price }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Stock Quantity *</label>{{ form.stock_quantity }}</div>
+        <div class="col-md-4 d-flex align-items-end"><div class="form-check mb-2">{{ form.is_available }}<label class="form-check-label">Available for sale</label></div></div>
+        <div class="col-12"><label class="form-label small fw-medium">Description *</label>{{ form.description }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Product Image</label>{{ form.image }}</div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-accent px-4">Save Product</button>
+        <a href="{% url 'admin_products' %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

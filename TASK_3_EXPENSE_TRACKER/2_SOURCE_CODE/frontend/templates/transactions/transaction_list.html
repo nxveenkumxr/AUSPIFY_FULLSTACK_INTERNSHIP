@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Transactions{% endblock %}
+{% block page_heading %}Transaction History{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'transaction_create' %}" class="btn btn-success btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Transaction</a>
+{% endblock %}
+
+{% block content %}
+  <!-- Filters -->
+  <div class="card-clean p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label small fw-medium mb-1">Search</label>
+        <input type="text" name="q" value="{{ filters.q }}" class="form-control form-control-sm" placeholder="Description, category...">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-medium mb-1">Type</label>
+        <select name="type" class="form-select form-select-sm">
+          <option value="">All Types</option>
+          <option value="Income" {% if filters.type == "Income" %}selected{% endif %}>Income</option>
+          <option value="Expense" {% if filters.type == "Expense" %}selected{% endif %}>Expense</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-medium mb-1">Category</label>
+        <select name="category" class="form-select form-select-sm">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.pk }}" {% if filters.category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-medium mb-1">From Date</label>
+        <input type="date" name="start_date" value="{{ filters.start_date }}" class="form-control form-control-sm">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-medium mb-1">To Date</label>
+        <input type="date" name="end_date" value="{{ filters.end_date }}" class="form-control form-control-sm">
+      </div>
+      <div class="col-md-1 d-flex gap-1">
+        <button type="submit" class="btn btn-success btn-sm flex-grow-1" title="Filter"><i class="bi bi-funnel"></i></button>
+        <a href="{% url 'transaction_list' %}" class="btn btn-outline-secondary btn-sm" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filtered Totals -->
+  <div class="row g-3 mb-3 small">
+    <div class="col-sm-4"><div class="card-clean p-3 d-flex justify-content-between"><span class="text-muted">Filtered Income</span><strong class="text-success">+₹{{ filtered_income|floatformat:2 }}</strong></div></div>
+    <div class="col-sm-4"><div class="card-clean p-3 d-flex justify-content-between"><span class="text-muted">Filtered Expense</span><strong class="text-danger">-₹{{ filtered_expense|floatformat:2 }}</strong></div></div>
+    <div class="col-sm-4"><div class="card-clean p-3 d-flex justify-content-between"><span class="text-muted">Net Total</span><strong class="{% if filtered_net >= 0 %}text-success{% else %}text-danger{% endif %}">₹{{ filtered_net|floatformat:2 }}</strong></div></div>
+  </div>
+
+  <!-- Table -->
+  <div class="card-clean">
+    <div class="px-4 py-3 border-bottom small text-muted">Showing <strong>{{ page_obj.object_list|length }}</strong> of <strong>{{ result_count }}</strong> transactions</div>
+    <div class="table-responsive">
+      <table class="table table-clean mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Payment</th>
+            <th class="text-end">Amount</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tx in page_obj %}
+            <tr>
+              <td class="ps-4 text-nowrap small">{{ tx.transaction_date|date:"M d, Y" }}</td>
+              <td class="fw-medium">{{ tx.description }}</td>
+              <td><span class="color-dot me-1" style="background: {{ tx.category.color }};"></span>{{ tx.category.name }}</td>
+              <td><span class="badge bg-{% if tx.transaction_type == 'Income' %}success{% else %}danger{% endif %}-subtle text-{% if tx.transaction_type == 'Income' %}success{% else %}danger{% endif %}">{{ tx.transaction_type }}</span></td>
+              <td class="small">{{ tx.payment_method }}</td>
+              <td class="text-end fw-bold text-nowrap {% if tx.transaction_type == 'Income' %}text-success{% else %}text-danger{% endif %}">
+                {% if tx.transaction_type == 'Income' %}+{% else %}-{% endif %}₹{{ tx.amount|floatformat:2 }}
+              </td>
+              <td class="text-end pe-4">
+                <div class="btn-group btn-group-sm">
+                  <a href="{% url 'transaction_edit' tx.pk %}" class="btn btn-outline-secondary" title="Edit"><i class="bi bi-pencil"></i></a>
+                  <a href="{% url 'transaction_delete' tx.pk %}" class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-5">No transactions match your filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+      <div class="p-3 border-top d-flex justify-content-center">
+        <ul class="pagination pagination-sm mb-0">
+          {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?q={{ filters.q }}&type={{ filters.type }}&category={{ filters.category }}&start_date={{ filters.start_date }}&end_date={{ filters.end_date }}&page={{ page_obj.previous_page_number }}">Previous</a></li>
+          {% endif %}
+          <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+          {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?q={{ filters.q }}&type={{ filters.type }}&category={{ filters.category }}&start_date={{ filters.start_date }}&end_date={{ filters.end_date }}&page={{ page_obj.next_page_number }}">Next</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

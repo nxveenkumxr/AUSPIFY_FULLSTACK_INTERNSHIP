@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+  <nav aria-label="breadcrumb" class="mb-3 small">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+      <li class="breadcrumb-item active">{{ product.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="card-clean p-4 mb-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-5">
+        <div class="product-detail-img">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <i class="bi bi-box-seam" style="font-size: 6rem;"></i>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-7">
+        <span class="badge bg-light text-dark border mb-2">{{ product.category.name }}</span>
+        <h1 class="h2 fw-bold mb-2">{{ product.name }}</h1>
+        <div class="display-6 fw-bold mb-3" style="color: var(--shop-accent);">₹{{ product.price|floatformat:2 }}</div>
+        <p class="text-muted mb-4">{{ product.description }}</p>
+        <div class="mb-4">
+          {% if product.in_stock %}
+            <span class="badge bg-success-subtle text-success fs-6"><i class="bi bi-check-circle me-1"></i>In Stock ({{ product.stock_quantity }} available)</span>
+          {% else %}
+            <span class="badge bg-danger-subtle text-danger fs-6">Currently Out of Stock</span>
+          {% endif %}
+        </div>
+
+        {% if product.in_stock %}
+          <form method="post" action="{% url 'cart_add' product.pk %}" class="d-flex flex-wrap align-items-center gap-3">
+            {% csrf_token %}
+            <div style="width: 110px;">
+              <input type="number" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-accent btn-lg px-4"><i class="bi bi-cart-plus me-2"></i>Add to Cart</button>
+          </form>
+        {% endif %}
+        <div class="small text-muted mt-3"><i class="bi bi-cash-coin me-1"></i>Payment option: Cash on Delivery</div>
+      </div>
+    </div>
+  </div>
+
+  {% if related_products %}
+    <h2 class="h5 fw-bold mb-3">Related Products</h2>
+    <div class="row g-3">
+      {% for rp in related_products %}
+        <div class="col-sm-6 col-lg-3">
+          <a href="{% url 'product_detail' rp.slug %}" class="card-clean p-3 d-block text-decoration-none text-dark h-100">
+            <div class="fw-semibold">{{ rp.name }}</div>
+            <div class="small fw-bold mt-1" style="color: var(--shop-accent);">₹{{ rp.price|floatformat:2 }}</div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

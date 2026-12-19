@@ -1,0 +1,36 @@
+{% extends "admin_panel/admin_base.html" %}
+{% block title %}Manage Categories{% endblock %}
+{% block admin_content %}
+  <h1 class="h4 fw-bold mb-3">Manage Categories</h1>
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-3">Add Category</h2>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-2"><label class="form-label small fw-medium">Name *</label>{{ form.name }}</div>
+          <div class="mb-3"><label class="form-label small fw-medium">Description</label>{{ form.description }}</div>
+          <button type="submit" class="btn btn-accent w-100 btn-sm">Add Category</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="card-clean overflow-hidden">
+        <table class="table align-middle mb-0 small">
+          <thead class="table-light"><tr><th class="ps-3">Category</th><th>Products</th><th class="text-end pe-3">Action</th></tr></thead>
+          <tbody>
+            {% for c in categories %}
+              <tr>
+                <td class="ps-3 fw-semibold">{{ c.name }}</td>
+                <td>{{ c.product_count }}</td>
+                <td class="text-end pe-3">
+                  <form method="post" action="{% url 'admin_category_delete' c.pk %}" data-confirm="Delete '{{ c.name }}'?">{% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+  <h1 class="h3 fw-bold mb-4">Checkout</h1>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-clean p-4">
+        <h2 class="h5 fw-bold mb-3">Delivery Details</h2>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label small fw-medium">Full Name *</label>{{ form.customer_name }}</div>
+            <div class="col-md-6"><label class="form-label small fw-medium">Email *</label>{{ form.customer_email }}</div>
+            <div class="col-md-6"><label class="form-label small fw-medium">Phone *</label>{{ form.customer_phone }}</div>
+            <div class="col-12"><label class="form-label small fw-medium">Delivery Address *</label>{{ form.delivery_address }}</div>
+          </div>
+
+          <div class="alert alert-warning mt-4 mb-3 small">
+            <i class="bi bi-cash-coin me-2"></i><strong>Payment Method: Cash on Delivery (COD)</strong><br>
+            Pay in cash when your order arrives. Online payment gateways are intentionally not enabled in this demo project.
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-lg w-100 fw-semibold">Place Order (₹{{ subtotal|floatformat:2 }})</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card-clean p-4">
+        <h2 class="h5 fw-bold mb-3">Items in Order</h2>
+        <ul class="list-group list-group-flush mb-3">
+          {% for item in items %}
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <div><div class="fw-medium">{{ item.product.name }}</div><small class="text-muted">Qty: {{ item.quantity }} × ₹{{ item.product.price }}</small></div>
+              <strong>₹{{ item.line_total|floatformat:2 }}</strong>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="d-flex justify-content-between fs-5 fw-bold"><span>Total Payable</span><span>₹{{ subtotal|floatformat:2 }}</span></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

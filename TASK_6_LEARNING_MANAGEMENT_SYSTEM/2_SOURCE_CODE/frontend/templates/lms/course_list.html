@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+  <div class="card-clean p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-6"><label class="form-label small fw-medium mb-1">Search Courses</label><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Django, SQL, Python..."></div>
+      <div class="col-md-4"><label class="form-label small fw-medium mb-1">Level</label>
+        <select name="level" class="form-select form-select-sm"><option value="">All Levels</option>{% for v, l in levels %}<option value="{{ v }}" {% if level == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+      </div>
+      <div class="col-md-2 d-flex gap-1"><button class="btn btn-lms btn-sm flex-grow-1">Filter</button><a href="{% url 'course_list' %}" class="btn btn-outline-secondary btn-sm">Reset</a></div>
+    </form>
+  </div>
+  <div class="row g-4">
+    {% for c in courses %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card-clean h-100 d-flex flex-column overflow-hidden">
+          <div class="course-thumb">{% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}">{% else %}<i class="bi bi-journal-code" style="font-size: 3.5rem;"></i>{% endif %}</div>
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between small mb-1"><span class="badge bg-info-subtle text-info-emphasis">{{ c.category }}</span><span class="text-muted">{{ c.level }}</span></div>
+            <h2 class="h6 fw-bold">{{ c.title }}</h2>
+            <div class="small text-muted mb-2">By {{ c.instructor.get_full_name|default:c.instructor.username }} &bull; {{ c.lesson_count }} lessons</div>
+            <a href="{% url 'course_detail' c.pk %}" class="btn btn-sm btn-lms mt-auto">View Course</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}<div class="col-12"><div class="card-clean p-5 text-center text-muted">No courses found.</div></div>{% endfor %}
+  </div>
+{% endblock %}

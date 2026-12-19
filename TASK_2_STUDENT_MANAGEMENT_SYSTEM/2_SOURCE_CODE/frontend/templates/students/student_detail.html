@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block page_heading %}Student Profile{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'student_edit' student.pk %}" class="btn btn-primary btn-sm">
+    <i class="bi bi-pencil me-1"></i> Edit Profile
+  </a>
+  <a href="{% url 'student_delete' student.pk %}" class="btn btn-outline-danger btn-sm">
+    <i class="bi bi-trash me-1"></i> Delete
+  </a>
+{% endblock %}
+
+{% block content %}
+  <!-- Profile Header -->
+  <div class="card-clean p-4 mb-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-auto">
+        {% if student.profile_image %}
+          <img src="{{ student.profile_image.url }}" alt="{{ student.full_name }}" class="avatar-circle avatar-lg">
+        {% else %}
+          <span class="avatar-circle avatar-lg">{{ student.initials }}</span>
+        {% endif %}
+      </div>
+      <div class="col">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <h2 class="h4 fw-bold mb-0">{{ student.full_name }}</h2>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle">{{ student.student_id }}</span>
+        </div>
+        <p class="text-muted mb-2">{{ student.department.name }} ({{ student.department.code }}) &bull; {{ student.get_year_of_study_display }}</p>
+        <div class="row g-2 small text-muted">
+          <div class="col-sm-6 col-md-4"><i class="bi bi-envelope me-1"></i> {{ student.email }}</div>
+          <div class="col-sm-6 col-md-4"><i class="bi bi-telephone me-1"></i> {{ student.phone_number }}</div>
+          <div class="col-sm-6 col-md-4"><i class="bi bi-gender-ambiguous me-1"></i> {{ student.gender }}</div>
+          <div class="col-sm-6 col-md-4"><i class="bi bi-cake2 me-1"></i> DOB: {{ student.date_of_birth|date:"M d, Y" }}</div>
+          <div class="col-sm-6 col-md-4"><i class="bi bi-calendar-event me-1"></i> Admitted: {{ student.admission_date|date:"M d, Y" }}</div>
+          <div class="col-12"><i class="bi bi-geo-alt me-1"></i> {{ student.address }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary KPIs -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card-clean p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h6 fw-bold mb-0">Attendance Summary</h3>
+          <span class="badge bg-{% if attendance_summary.percentage >= 75 %}success{% elif attendance_summary.percentage >= 50 %}warning text-dark{% else %}danger{% endif %}">
+            {{ attendance_summary.percentage }}%
+          </span>
+        </div>
+        <div class="progress progress-thin mb-3">
+          <div class="progress-bar bg-{% if attendance_summary.percentage >= 75 %}success{% elif attendance_summary.percentage >= 50 %}warning{% else %}danger{% endif %}" style="width: {{ attendance_summary.percentage }}%"></div>
+        </div>
+        <div class="row text-center small">
+          <div class="col"><div class="fw-bold fs-6">{{ attendance_summary.total }}</div><div class="text-muted">Total</div></div>
+          <div class="col"><div class="fw-bold fs-6 text-success">{{ attendance_summary.present }}</div><div class="text-muted">Present</div></div>
+          <div class="col"><div class="fw-bold fs-6 text-warning">{{ attendance_summary.late }}</div><div class="text-muted">Late</div></div>
+          <div class="col"><div class="fw-bold fs-6 text-danger">{{ attendance_summary.absent }}</div><div class="text-muted">Absent</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card-clean p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h6 fw-bold mb-0">Academic Summary</h3>
+          <span class="badge bg-primary">{{ academic_summary.percentage }}% Overall</span>
+        </div>
+        <div class="progress progress-thin mb-3">
+          <div class="progress-bar bg-primary" style="width: {{ academic_summary.percentage }}%"></div>
+        </div>
+        <div class="row text-center small">
+          <div class="col"><div class="fw-bold fs-6">{{ academic_summary.total_subjects }}</div><div class="text-muted">Subjects</div></div>
+          <div class="col"><div class="fw-bold fs-6 text-primary">{{ academic_summary.total_obtained }}</div><div class="text-muted">Marks Obtained</div></div>
+          <div class="col"><div class="fw-bold fs-6">{{ academic_summary.total_max }}</div><div class="text-muted">Total Max</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Attendance Section -->
+    <div class="col-lg-5">
+      <div class="card-clean h-100">
+        <div class="p-3 border-bottom">
+          <h3 class="h6 fw-bold mb-0">Attendance Information</h3>
+        </div>
+        <div class="p-3 border-bottom bg-light">
+          <form method="post" action="{% url 'attendance_add' student.pk %}" class="row g-2">
+            {% csrf_token %}
+            <div class="col-6">{{ attendance_form.date }}</div>
+            <div class="col-6">{{ attendance_form.status }}</div>
+            <div class="col-8">{{ attendance_form.remarks }}</div>
+            <div class="col-4"><button type="submit" class="btn btn-primary btn-sm w-100 h-100">Log</button></div>
+          </form>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-clean table-sm mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th class="text-end pe-3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rec in attendance_records %}
+                <tr>
+                  <td class="ps-3">{{ rec.date|date:"M d, Y" }}</td>
+                  <td>
+                    <span class="badge bg-{% if rec.status == 'Present' %}success{% elif rec.status == 'Late' %}warning text-dark{% else %}danger{% endif %}">
+                      {{ rec.status }}
+                    </span>
+                  </td>
+                  <td class="small text-muted">{{ rec.remarks|default:"—" }}</td>
+                  <td class="text-end pe-3">
+                    <form method="post" action="{% url 'attendance_delete' rec.pk %}" data-confirm="Delete this attendance record?">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-link text-danger p-0" title="Delete"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4" class="text-center text-muted py-3 small">No attendance records yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Academic Section -->
+    <div class="col-lg-7">
+      <div class="card-clean h-100">
+        <div class="p-3 border-bottom">
+          <h3 class="h6 fw-bold mb-0">Academic Information</h3>
+        </div>
+        <div class="p-3 border-bottom bg-light">
+          <form method="post" action="{% url 'academic_add' student.pk %}" class="row g-2">
+            {% csrf_token %}
+            <div class="col-sm-2">{{ academic_form.semester }}</div>
+            <div class="col-sm-3">{{ academic_form.subject_code }}</div>
+            <div class="col-sm-7">{{ academic_form.subject_name }}</div>
+            <div class="col-sm-3">{{ academic_form.marks_obtained }}</div>
+            <div class="col-sm-3">{{ academic_form.max_marks }}</div>
+            <div class="col-sm-3">{{ academic_form.grade }}</div>
+            <div class="col-sm-3"><button type="submit" class="btn btn-primary btn-sm w-100 h-100">Add Marks</button></div>
+          </form>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-clean table-sm mb-0">
+            <thead>
+              <tr>
+                <th class="ps-3">Sem</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>%</th>
+                <th>Grade</th>
+                <th class="text-end pe-3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rec in academic_records %}
+                <tr>
+                  <td class="ps-3">{{ rec.semester }}</td>
+                  <td>
+                    <div class="fw-medium">{{ rec.subject_name }}</div>
+                    <div class="small text-muted">{{ rec.subject_code }}</div>
+                  </td>
+                  <td>{{ rec.marks_obtained }} / {{ rec.max_marks }}</td>
+                  <td>{{ rec.percentage }}%</td>
+                  <td><span class="badge bg-primary-subtle text-primary">{{ rec.grade }}</span></td>
+                  <td class="text-end pe-3">
+                    <form method="post" action="{% url 'academic_delete' rec.pk %}" data-confirm="Delete this academic record?">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-link text-danger p-0" title="Delete"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-3 small">No academic records yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Manage Quiz{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">{{ quiz.title }} — Questions</h1>
+    <a href="{% url 'instructor_course_manage' quiz.course_id %}" class="btn btn-outline-secondary btn-sm">&larr; Back</a>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-2">Add MCQ Question</h2>
+        <form method="post" class="vstack gap-2">{% csrf_token %}
+          <label class="small fw-medium">Question</label>{{ form.text }}
+          <label class="small fw-medium">Option A</label>{{ form.option_a }}
+          <label class="small fw-medium">Option B</label>{{ form.option_b }}
+          <label class="small fw-medium">Option C</label>{{ form.option_c }}
+          <label class="small fw-medium">Option D</label>{{ form.option_d }}
+          <label class="small fw-medium">Correct Option</label>{{ form.correct_option }}
+          <button class="btn btn-lms btn-sm mt-2">Add Question</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="card-clean p-3">
+        <h2 class="h6 fw-bold mb-2">Existing Questions ({{ questions|length }})</h2>
+        {% for q in questions %}
+          <div class="border rounded-3 p-2 mb-2 small">
+            <div class="fw-semibold">{{ forloop.counter }}. {{ q.text }}</div>
+            <div class="text-muted">A: {{ q.option_a }} | B: {{ q.option_b }} | C: {{ q.option_c }} | D: {{ q.option_d }}</div>
+            <span class="badge bg-success-subtle text-success">Correct: {{ q.correct_option }}</span>
+          </div>
+        {% empty %}<p class="text-muted small mb-0">No questions yet.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

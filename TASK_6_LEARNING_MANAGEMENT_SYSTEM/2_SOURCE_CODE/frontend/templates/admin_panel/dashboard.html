@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}LMS Admin Dashboard{% endblock %}
+{% block content %}
+  <h1 class="h4 fw-bold mb-4">LMS Administrator Dashboard</h1>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Users</div><div class="h4 fw-bold mb-0">{{ total_users }}</div></div></div>
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Instructors</div><div class="h4 fw-bold mb-0">{{ total_instructors }}</div></div></div>
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Students</div><div class="h4 fw-bold mb-0">{{ total_students }}</div></div></div>
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Courses</div><div class="h4 fw-bold mb-0">{{ total_courses }}</div></div></div>
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Enrollments</div><div class="h4 fw-bold mb-0">{{ total_enrollments }}</div></div></div>
+    <div class="col-6 col-md-2"><div class="card-clean p-3"><div class="small text-muted">Quiz Attempts</div><div class="h4 fw-bold mb-0">{{ total_attempts }}</div></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-clean overflow-hidden">
+        <div class="p-3 border-bottom fw-bold">All Courses</div>
+        <table class="table mb-0 small">
+          <thead class="table-light"><tr><th class="ps-3">Course</th><th>Instructor</th><th>Level</th><th>Enrolled</th></tr></thead>
+          <tbody>{% for c in courses %}<tr><td class="ps-3 fw-semibold"><a href="{% url 'course_detail' c.pk %}">{{ c.title }}</a></td><td>{{ c.instructor.username }}</td><td>{{ c.level }}</td><td>{{ c.enroll_count }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card-clean overflow-hidden">
+        <div class="p-3 border-bottom fw-bold">Users Directory</div>
+        <table class="table mb-0 small">
+          <thead class="table-light"><tr><th class="ps-3">User</th><th>Role</th></tr></thead>
+          <tbody>{% for p in profiles %}<tr><td class="ps-3">{{ p.user.username }}</td><td><span class="badge bg-info-subtle text-info-emphasis">{{ p.get_role_display }}</span></td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

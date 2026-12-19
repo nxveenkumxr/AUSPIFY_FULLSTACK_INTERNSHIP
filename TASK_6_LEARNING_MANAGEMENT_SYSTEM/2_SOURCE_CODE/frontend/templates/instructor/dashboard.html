@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Instructor Dashboard{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h1 class="h4 fw-bold mb-0">Instructor Dashboard</h1><div class="small text-muted">Pending assignment evaluations: <strong>{{ pending_subs }}</strong></div></div>
+    <a href="{% url 'instructor_course_create' %}" class="btn btn-lms btn-sm"><i class="bi bi-plus-lg me-1"></i>New Course</a>
+  </div>
+  <div class="row g-3">
+    {% for c in courses %}
+      <div class="col-md-6">
+        <div class="card-clean p-4">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div><h2 class="h5 fw-bold mb-0">{{ c.title }}</h2><div class="small text-muted">{{ c.category }} &bull; {{ c.level }} &bull; {{ c.duration }}</div></div>
+            <span class="badge bg-{% if c.status == 'Published' %}success{% else %}secondary{% endif %}">{{ c.status }}</span>
+          </div>
+          <div class="small text-muted mb-3">{{ c.lesson_count }} lessons &bull; {{ c.student_count }} enrolled students</div>
+          <div class="d-flex gap-2">
+            <a href="{% url 'instructor_course_manage' c.pk %}" class="btn btn-sm btn-lms">Manage Content</a>
+            <a href="{% url 'instructor_course_edit' c.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <form method="post" action="{% url 'instructor_course_delete' c.pk %}" onsubmit="return confirm('Delete this course?');">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form>
+          </div>
+        </div>
+      </div>
+    {% empty %}<div class="col-12"><div class="card-clean p-4 text-center text-muted">No courses created yet.</div></div>{% endfor %}
+  </div>
+{% endblock %}

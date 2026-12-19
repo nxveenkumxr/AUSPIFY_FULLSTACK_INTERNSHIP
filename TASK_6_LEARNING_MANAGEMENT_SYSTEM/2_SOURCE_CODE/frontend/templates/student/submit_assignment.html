@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Submit Assignment{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 680px;">
+    <h1 class="h4 fw-bold mb-1">{{ assignment.title }}</h1>
+    <p class="small text-muted mb-3">Due: {{ assignment.deadline|date:"M d, Y" }} &bull; Max Marks: {{ assignment.max_marks }}</p>
+    <p class="mb-4">{{ assignment.description }}</p>
+    {% if existing and existing.status == "Evaluated" %}
+      <div class="alert alert-success small"><strong>Evaluated:</strong> {{ existing.marks }} / {{ assignment.max_marks }}<br>Feedback: {{ existing.feedback }}</div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="mb-3"><label class="form-label small fw-medium">Upload File (PDF/DOCX/ZIP)</label>{{ form.file }}</div>
+      <div class="mb-3"><label class="form-label small fw-medium">Submission Notes</label>{{ form.notes }}</div>
+      <button class="btn btn-lms px-4">Submit Assignment</button>
+      <a href="{% url 'course_detail' assignment.course_id %}" class="btn btn-outline-secondary ms-2">Back</a>
+    </form>
+  </div>
+{% endblock %}

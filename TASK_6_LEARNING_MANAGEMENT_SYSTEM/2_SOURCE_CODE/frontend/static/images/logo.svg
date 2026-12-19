@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="LearnFlow LMS Logo">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g6)"/>
+  <path d="M32 22c-5-4-12-5-19-3v25c7-2 14-1 19 3 5-4 12-5 19-3V19c-7-2-14-1-19 3z" fill="#ffffff"/>
+  <line x1="32" y1="22" x2="32" y2="47" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="48" cy="17" r="6" fill="#fbbf24"/>
+  <path d="M46 14l4 3-4 3z" fill="#0c4a6e"/>
+</svg>

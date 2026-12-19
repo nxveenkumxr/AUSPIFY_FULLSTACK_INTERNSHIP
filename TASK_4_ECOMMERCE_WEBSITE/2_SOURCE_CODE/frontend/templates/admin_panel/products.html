@@ -1,0 +1,30 @@
+{% extends "admin_panel/admin_base.html" %}
+{% block title %}Manage Products{% endblock %}
+{% block admin_content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Products & Inventory</h1>
+    <a href="{% url 'admin_product_create' %}" class="btn btn-accent btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Product</a>
+  </div>
+  <div class="card-clean overflow-hidden">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 small">
+        <thead class="table-light"><tr><th class="ps-3">Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-end pe-3">Actions</th></tr></thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td class="ps-3 fw-semibold">{{ p.name }}</td>
+              <td>{{ p.category.name }}</td>
+              <td>₹{{ p.price }}</td>
+              <td><span class="badge bg-{% if p.stock_quantity <= 5 %}danger{% else %}success{% endif %}-subtle text-{% if p.stock_quantity <= 5 %}danger{% else %}success{% endif %}">{{ p.stock_quantity }}</span></td>
+              <td>{% if p.is_available %}Available{% else %}Hidden{% endif %}</td>
+              <td class="text-end pe-3">
+                <a href="{% url 'admin_product_edit' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                <form method="post" action="{% url 'admin_product_delete' p.pk %}" class="d-inline" data-confirm="Delete '{{ p.name }}'?">{% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,3 @@
+# Task 5 — Job Portal Application
+Django>=5.2,<7.0
+mysqlclient>=2.2.0

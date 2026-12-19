@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 760px;">
+    <h1 class="h4 fw-bold mb-1">{{ quiz.title }}</h1>
+    <p class="small text-muted mb-4">{{ quiz.description }}</p>
+    <form method="post">{% csrf_token %}
+      {% for q in questions %}
+        <div class="border rounded-3 p-3 mb-3">
+          <div class="fw-semibold mb-2">{{ forloop.counter }}. {{ q.text }}</div>
+          <div class="vstack gap-1 small">
+            <label class="form-check"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="A" required> A) {{ q.option_a }}</label>
+            <label class="form-check"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="B"> B) {{ q.option_b }}</label>
+            <label class="form-check"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="C"> C) {{ q.option_c }}</label>
+            <label class="form-check"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="D"> D) {{ q.option_d }}</label>
+          </div>
+        </div>
+      {% empty %}<p class="text-muted">No questions added yet.</p>{% endfor %}
+      {% if questions %}<button class="btn btn-lms btn-lg px-4">Submit Quiz</button>{% endif %}
+    </form>
+  </div>
+{% endblock %}

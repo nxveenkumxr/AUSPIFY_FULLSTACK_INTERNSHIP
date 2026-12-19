@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+  <div class="card-clean p-4 mx-auto" style="max-width: 720px;">
+    <h1 class="h4 fw-bold mb-3">{{ page_title }}</h1>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label small fw-medium">Course Title *</label>{{ form.title }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Category *</label>{{ form.category }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Duration *</label>{{ form.duration }}</div>
+        <div class="col-md-4"><label class="form-label small fw-medium">Level *</label>{{ form.level }}</div>
+        <div class="col-md-6"><label class="form-label small fw-medium">Status</label>{{ form.status }}</div>
+        <div class="col-md-6"><label class="form-label small fw-medium">Course Image</label>{{ form.image }}</div>
+        <div class="col-12"><label class="form-label small fw-medium">Description *</label>{{ form.description }}</div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-lms px-4">Save Course</button>
+        <a href="{% url 'instructor_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

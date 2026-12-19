@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <section class="lms-hero mb-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-light text-dark mb-3">Learn at Your Own Pace</span>
+        <h1 class="display-5 fw-bold mb-3">Upgrade your skills with structured courses.</h1>
+        <p class="lead text-white-50 mb-4">Access lessons, downloadable materials, hands-on assignments, and auto-graded quizzes with live progress tracking.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="{% url 'course_list' %}" class="btn btn-light btn-lg px-4 fw-semibold">Explore Courses</a>
+          {% if not user.is_authenticated %}<a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4">Student Sign Up</a>{% endif %}
+        </div>
+      </div>
+      <div class="col-lg-4 text-center d-none d-lg-block">
+        <div class="row g-3">
+          <div class="col-4"><div class="h3 fw-bold mb-0">{{ stats.courses }}</div><small class="text-white-50">Courses</small></div>
+          <div class="col-4"><div class="h3 fw-bold mb-0">{{ stats.instructors }}</div><small class="text-white-50">Instructors</small></div>
+          <div class="col-4"><div class="h3 fw-bold mb-0">{{ stats.students }}</div><small class="text-white-50">Students</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <h2 class="h4 fw-bold mb-3">Featured Courses</h2>
+  <div class="row g-4">
+    {% for c in courses %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card-clean h-100 d-flex flex-column overflow-hidden">
+          <div class="course-thumb">{% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}">{% else %}<i class="bi bi-journal-code" style="font-size: 3.5rem;"></i>{% endif %}</div>
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between small mb-1"><span class="badge bg-info-subtle text-info-emphasis">{{ c.category }}</span><span class="text-muted">{{ c.level }}</span></div>
+            <h3 class="h6 fw-bold mb-1">{{ c.title }}</h3>
+            <p class="small text-muted mb-3">{{ c.description|truncatechars:100 }}</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center small text-muted mb-2">
+              <span><i class="bi bi-clock me-1"></i>{{ c.duration }}</span>
+              <span><i class="bi bi-people me-1"></i>{{ c.student_count }} enrolled</span>
+            </div>
+            <a href="{% url 'course_detail' c.pk %}" class="btn btn-sm btn-lms">Open Course</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
