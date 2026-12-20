@@ -68,16 +68,18 @@ AUSPIFY_FULL_STACK_INTERNSHIP/
 - **Main Internship Repository URL:** https://github.com/nxveenkumxr/AUSPIFY_FULLSTACK_INTERNSHIP
 - **Branch:** `main`
 
+## Supporting Files & Reports
+
+- [SUBMISSION_REPORT.md](./SUBMISSION_REPORT.md) — Complete internship submission summary, demo accounts, and run instructions
+- [QA_AND_PERFORMANCE_REPORT.md](./QA_AND_PERFORMANCE_REPORT.md) — Full testing, accessibility, and performance verification report
+- Per-task `README.md`, `requirements.txt`, `.env.example`, `database/init_mysql.sql`, and `database/schema_reference.md`
+
 ## Submission Checklist
 
-- [x] Task 1 portfolio updated, QA audited, performance optimized, screenshots saved in `1_SCREENSHOTS/`
-- [x] Task 2 source code complete, tested with MySQL, screenshots saved in `1_SCREENSHOTS/`
-- [x] Task 3 source code complete, tested with MySQL, screenshots saved in `1_SCREENSHOTS/`
-- [x] Task 4 source code complete, tested with MySQL, screenshots saved in `1_SCREENSHOTS/`
-- [x] Task 5 source code complete, tested with MySQL, screenshots saved in `1_SCREENSHOTS/`
-- [x] Task 6 source code complete, tested with MySQL, screenshots saved in `1_SCREENSHOTS/`
-- [x] Custom SVG logos, favicons, and Light/Dark theme toggles added across projects
-- [x] Each task has its own complete `README.md` (and `requirements.txt` for Django Tasks 2–6)
-- [ ] Verify `Government_Grievance` repo visibility is set to **Public** (so portfolio links/APK don't return 404)
-- [x] Verify no `.env` files, secrets, or virtual environments are committed to Git
-- [x] Push updated repository to GitHub (`main` branch)
+- [x] All 6 completed tasks (`TASK_1` through `TASK_6`)
+- [x] Source code verified (zero Django warnings, zero pending migrations, 19/19 MySQL tests passing)
+- [x] Supporting files and documentation (`README.md`, `INTERNSHIP_README.md`, `SUBMISSION_REPORT.md`, `QA_AND_PERFORMANCE_REPORT.md`, SQL scripts, ERDs, `.env.example`, `requirements.txt`)
+- [x] Screenshots / reports (`64` screenshots saved across `TASK_1`–`TASK_6` `1_SCREENSHOTS/`)
+- [x] All projects in one ZIP file (`AUSPIFY_FULLSTACK_INTERNSHIP_SUBMISSION.zip`, secrets excluded)
+- [x] GitHub repository link: https://github.com/nxveenkumxr/AUSPIFY_FULLSTACK_INTERNSHIP
+- [ ] ZIP file successfully uploaded (manual upload required in your submission portal)
