@@ -27,3 +27,6 @@ db.sqlite3-journal
 Thumbs.db
 .vscode/
 .idea/
+
+# Submission archives (keep out of Git history)
+*.zip
